@@ -1,6 +1,6 @@
 ---
-title: "Au magasin de chaussures"
-summary: "Игра за лексиката от урока „В магазина за обувки“ – видове обувки, фрази и вярно/невярно."
+title: "Au magasin – chaussures et shopping"
+summary: "Игра за лексиката от урока „В магазина за обувки“ – видове обувки, думи за магазина, фрази и сравнения."
 subject: fr
 type: игра
 also: упражнение
@@ -18,6 +18,6 @@ criteria: [I-2.3]
 	import GameFrame from '$lib/components/GameFrame.svelte';
 </script>
 
-<GameFrame src="/igri/fr/au-magasin.html" title="Au magasin de chaussures" />
+<GameFrame src="/igri/fr/au-magasin.html" title="Au magasin – chaussures et shopping" />
 
 Сродна игра: [Les degrés de comparaison](/resursi/fr-degres-de-comparaison/).

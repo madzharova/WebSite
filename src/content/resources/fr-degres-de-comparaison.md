@@ -20,4 +20,4 @@ criteria: [I-2.3]
 
 <GameFrame src="/igri/fr/degres-de-comparaison.html" title="Les degrés de comparaison" />
 
-Сродна игра: [Au magasin de chaussures](/resursi/fr-au-magasin/).
+Сродна игра: [Au magasin – chaussures et shopping](/resursi/fr-au-magasin/).
