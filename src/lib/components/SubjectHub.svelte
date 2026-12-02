@@ -394,7 +394,7 @@
 		cursor: pointer;
 	}
 	.bridge {
-		background: linear-gradient(90deg, rgb(228 238 244 / 0.6), rgb(240 236 225 / 0.8) 50%, rgb(169 90 97 / 0.08));
+		background: linear-gradient(90deg, rgb(133 206 209 / 0.28), rgb(240 236 225 / 0.8) 50%, rgb(169 90 97 / 0.08));
 		border-block: 1px solid var(--line);
 	}
 	.bh {

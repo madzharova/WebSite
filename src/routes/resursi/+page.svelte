@@ -156,7 +156,7 @@
 	select {
 		appearance: none;
 		padding-right: 34px;
-		background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5' fill='none' stroke='%232A6F97' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 14px center;
+		background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5' fill='none' stroke='%231F6E71' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 14px center;
 	}
 	input {
 		cursor: text;

@@ -98,7 +98,7 @@
 		padding: 140px 0 40px;
 		overflow: hidden;
 		background:
-			radial-gradient(50% 60% at 85% 20%, rgb(228 238 244 / 0.9), transparent 70%),
+			radial-gradient(50% 60% at 85% 20%, rgb(133 206 209 / 0.4), transparent 70%),
 			radial-gradient(40% 50% at 5% 90%, rgb(240 236 225 / 0.9), transparent 70%),
 			var(--bg);
 	}

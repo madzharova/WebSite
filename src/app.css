@@ -6,9 +6,12 @@
 	--h1-page: clamp(48px, 7vw, 88px);
 	--ink: #2b2d42;
 	--ink-soft: #5c5f73;
-	--sea: #2a6f97;
-	--sea-deep: #1f5574;
-	--sea-mist: #e4eef4;
+	/* Тюркоаз по Pantone 14-4812 Aqua Splash: --aqua за фонове и акценти,
+	   по-тъмните нюанси от същия тон – за текст и бутони (контраст 5,6:1 и 8,6:1) */
+	--aqua: #85ced1;
+	--sea: #1f6e71;
+	--sea-deep: #165053;
+	--sea-mist: #dcf1f2;
 	--coral: #a95a61;
 	--coral-deep: #8f4a51;
 	--line: #e3ddd0;
@@ -196,7 +199,7 @@ a:hover {
 .btn--ghost:hover {
 	background: var(--sea);
 	color: #fff;
-	box-shadow: 0 10px 24px -12px rgb(42 111 151 / 0.55);
+	box-shadow: 0 10px 24px -12px rgb(31 110 113 / 0.55);
 }
 
 .chip {

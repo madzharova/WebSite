@@ -119,14 +119,14 @@
 <style>
 	/* Цветовете и шрифтовете – като в GrammarQuiz (бледосиньо, синьото на сайта, корал); системни шрифтове. */
 	.lesson {
-		--bg: #f5f8fa;
+		--bg: #f4f9f9;
 		--card: #ffffff;
 		--ink: #1f2430;
 		--soft: #4a5060;
-		--line: #d6e2ea;
-		--c: #e4eef4;
+		--line: #d2e8e9;
+		--c: #dcf1f2;
 		--l: #f7e9ea;
-		--d: #2a6f97;
+		--d: #1f6e71;
 		--accent: #a95a61;
 		--fs: clamp(16px, 1.3vw, 23px);
 		display: grid;

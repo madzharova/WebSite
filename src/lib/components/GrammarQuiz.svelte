@@ -169,18 +169,18 @@
 	/* Разположението следва образеца „Граматична-норма-упражнения.html“; системни шрифтове – работи офлайн.
 	   Цветовете – от сайта: бледосиньо и корал (28.11.2026), без бежово и кафяво. */
 	.quiz {
-		--bg: #f5f8fa;
+		--bg: #f4f9f9;
 		--card: #ffffff;
 		--ink: #1f2430;
 		--soft: #4a5060;
-		--line: #d6e2ea;
+		--line: #d2e8e9;
 		--ok: #2e7d4f;
 		--okbg: #d8efdd;
 		--no: #a8323f;
 		--nobg: #f7d9dc;
-		--c: #e4eef4; /* заглавна лента, преминати въпроси – бледосиньо */
+		--c: #dcf1f2; /* заглавна лента, преминати въпроси – бледо тюркоаз (Aqua Splash) */
 		--l: #f7e9ea; /* букви на вариантите, правило – бледо корал */
-		--d: #2a6f97; /* бутони, рамки, текущ въпрос – синьо на сайта */
+		--d: #1f6e71; /* бутони, рамки, текущ въпрос – тюркоаз на сайта */
 		--accent: #a95a61; /* корал – буквите А–Г и надписите */
 		--fs: clamp(16px, 1.15vw, 21px);
 		position: relative;
@@ -284,7 +284,7 @@
 		align-self: center;
 		color: #fff;
 	}
-	.opt.no { background: var(--nobg); border-color: var(--no); }
+	.opt.no { background: var(--l); border-color: var(--no); } /* фонът – като полето „Правило“ */
 	.opt.no .st, .opt.no .k { background: var(--no); color: #fff; }
 	.opt.yes { background: var(--okbg); border-color: var(--ok); }
 	.opt.yes .st, .opt.yes .k { background: var(--ok); color: #fff; }
@@ -302,7 +302,7 @@
 	.verdict { font: 700 1.15em/1.25 Georgia, serif; }
 	.verdict.good { color: var(--ok); }
 	.verdict.bad { color: var(--no); }
-	.rule { background: var(--l); border-left: 6px solid var(--d); border-radius: 6px; padding: 0.55em 0.8em; margin: 0.2em 0 0.8em; }
+	.rule { background: var(--c); border-left: 6px solid var(--d); /* правилото – в тюркоаза на сайта, отделно от грешките */ border-radius: 6px; padding: 0.55em 0.8em; margin: 0.2em 0 0.8em; }
 	.rule .h { font-size: 0.75em; font-weight: 800; color: var(--d); margin: 0 0 0.15em; }
 	.rule p:last-child { margin: 0; }
 	.why { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45em; }

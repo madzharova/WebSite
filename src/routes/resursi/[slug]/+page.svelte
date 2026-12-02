@@ -260,7 +260,7 @@
 	.rh {
 		padding: clamp(120px, 12vw, 140px) 0 36px;
 		border-bottom: 1px solid var(--line);
-		background: radial-gradient(60% 80% at 90% 0%, rgb(228 238 244 / 0.7), transparent 70%);
+		background: radial-gradient(60% 80% at 90% 0%, rgb(133 206 209 / 0.3), transparent 70%);
 	}
 	.hgrid {
 		display: grid;
