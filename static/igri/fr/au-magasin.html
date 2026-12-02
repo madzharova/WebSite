@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Le Défi du français – Au magasin de chaussures</title>
+<title>Le Défi du français – Au magasin – chaussures et shopping</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap">
 <style>
 :root{
-  --navy:#14213D; --cream:#F5F8FA; --blue:#2A6F97; --red:#A95A61; --gold:#F2B134;
-  --green:#1F8A5B; --soft:#4A5568; --card:#FFFFFF; --line:#D6E2EA;
+  --navy:#14213D; --cream:#F4F9F9; --blue:#1F6E71; --red:#A95A61; --gold:#F2B134;
+  --green:#1F8A5B; --soft:#4A5568; --card:#FFFFFF; --line:#D2E8E9;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--cream);color:var(--navy);font-family:'Nunito',Arial,sans-serif;min-height:100%}
@@ -16,7 +16,7 @@ body{display:flex;justify-content:center}
 .app{width:100%;max-width:520px;min-height:100vh;padding:18px 16px 28px;display:flex;flex-direction:column}
 h1,h2,h3{font-family:'Rubik',Arial,sans-serif;margin:0}
 .flagbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:18px}
-.flagbar i{flex:1}.flagbar i:nth-child(1){background:var(--blue)}.flagbar i:nth-child(2){background:#fff}.flagbar i:nth-child(3){background:var(--red)}
+.flagbar i{flex:1}.flagbar i:nth-child(1){background:#2A5FA8}.flagbar i:nth-child(2){background:#fff}.flagbar i:nth-child(3){background:var(--red)}
 .screen{display:none;flex-direction:column;gap:14px;flex:1}
 .screen.on{display:flex}
 .hero{text-align:center;padding:10px 0 4px}
@@ -28,13 +28,13 @@ input[type=text]{width:100%;font:inherit;font-size:20px;padding:14px 16px;border
 input[type=text]:focus{outline:none;border-color:var(--blue)}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pill{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;text-align:center;font:inherit;color:var(--navy);cursor:pointer}
-.pill b{display:block;font-family:'Rubik';font-size:18px}
+.pill b{display:block;font-family:'Rubik',Arial,sans-serif;font-size:18px}
 .pill small{color:var(--soft);font-size:13px}
-.pill.sel{border-color:var(--blue);background:#EAF0FC;box-shadow:0 0 0 2px var(--blue) inset}
+.pill.sel{border-color:var(--blue);background:#DCF1F2;box-shadow:0 0 0 2px var(--blue) inset}
 .toggle{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .toggle input{width:22px;height:22px;accent-color:var(--blue)}
-.btn{font:inherit;font-family:'Rubik';font-weight:700;font-size:20px;border:0;border-radius:16px;padding:16px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #1F5574}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1F5574}
+.btn{font:inherit;font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:20px;border:0;border-radius:16px;padding:16px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #165053}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #165053}
 .btn.red{background:var(--red);box-shadow:0 4px 0 #8F4A51}
 .btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #B07D14}
 .btn.ghost{background:transparent;color:var(--blue);box-shadow:none;border:2px solid var(--blue)}
@@ -43,17 +43,17 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .mode{display:flex;gap:14px;align-items:center;text-align:left;padding:18px}
 .mode .ic{font-size:34px}
 .mode b{font-size:20px}
-.mode small{display:block;font-family:'Nunito';font-weight:600;font-size:14px;opacity:.9}
+.mode small{display:block;font-family:'Nunito',Arial,sans-serif;font-weight:600;font-size:14px;opacity:.9}
 .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
 .badge{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px}
-.timer{font-family:'Rubik';font-size:22px}
+.timer{font-family:'Rubik',Arial,sans-serif;font-size:22px}
 .timer.low{color:var(--red)}
-.progress{height:10px;background:#DCE6EE;border-radius:6px;overflow:hidden}
+.progress{height:10px;background:#D2E8E9;border-radius:6px;overflow:hidden}
 .progress div{height:100%;background:var(--gold);width:0;transition:width .3s}
 .qcard{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 2px 0 var(--line);border:2px solid var(--line);text-align:center}
 .qtype{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
 .qflag{font-size:54px;line-height:1.1;margin:6px 0}
-.qtext{font-family:'Rubik';font-weight:700;font-size:24px;line-height:1.3;white-space:pre-line}
+.qtext{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:24px;line-height:1.3;white-space:pre-line}
 .qhint{color:var(--soft);font-size:15px;margin-top:6px}
 .speak{margin:10px auto 0;font-size:18px;padding:12px 18px}
 .answers{display:grid;gap:10px}
@@ -62,21 +62,21 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .ans.no{background:var(--red);border-color:var(--red);color:#fff}
 .ans[disabled]{cursor:default}
 .ans{position:relative}
-.ans .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#E4EEF4;color:var(--soft);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ans .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#DCF1F2;color:var(--soft);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .ans.ok .key,.ans.no .key{background:rgba(255,255,255,.25);color:#fff}
 .keyhint{text-align:center;font-size:13px;color:var(--soft)}
 .feedback{border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.4;display:none}
 .feedback.show{display:block}
 .feedback.good{background:#E3F4EC;border:2px solid var(--green)}
 .feedback.bad{background:#F7E9EA;border:2px solid var(--red)}
-.feedback b{font-family:'Rubik'}
+.feedback b{font-family:'Rubik',Arial,sans-serif}
 .flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
 .flash.g{background:rgba(31,138,91,.25);opacity:1}
 .flash.r{background:rgba(217,72,43,.25);opacity:1}
-.combo{text-align:center;font-family:'Rubik';font-weight:800;color:var(--red);height:22px}
+.combo{text-align:center;font-family:'Rubik',Arial,sans-serif;font-weight:800;color:var(--red);height:22px}
 .result{text-align:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px 16px}
 .result .name{font-size:18px;color:var(--soft);font-weight:800}
-.result .big{font-family:'Rubik';font-size:72px;font-weight:800;color:var(--blue);line-height:1}
+.result .big{font-family:'Rubik',Arial,sans-serif;font-size:72px;font-weight:800;color:var(--blue);line-height:1}
 .result .stars{font-size:38px;margin:6px 0}
 .result p{margin:6px 0;font-size:17px}
 .review{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
@@ -168,7 +168,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
       <button class="pill sel" data-lesson="1"><b>9e · Leçon 1</b><small>Pays et nationalités</small></button>
       <button class="pill" data-lesson="5"><b>Le verbe être</b><small>je suis, tu es…</small></button>
       <button class="pill" data-lesson="2"><b>9e · Leçon 2</b><small>être + verbes en -er</small></button>
-      <button class="pill" data-lesson="3"><b>11e · Magasin</b><small>Au magasin de chaussures</small></button>
+      <button class="pill" data-lesson="3"><b>Au magasin</b><small>Chaussures et shopping</small></button>
       <button class="pill" data-lesson="4"><b>11e · Comparer</b><small>plus, moins, aussi, le plus…</small></button>
     </div>
     <label class="toggle"><input type="checkbox" id="sound"> 🎧 Questions d’écoute (само ако имаш слушалки)</label>
@@ -373,47 +373,69 @@ const SHOES=[['👠','les escarpins',['les baskets','les bottes','les sandales']
  ['👟','les baskets',['les escarpins','les bottes','les ballerines'],'<b>les baskets</b> – маратонки.'],
  ['👢','les bottes',['les sandales','les baskets','les escarpins'],'<b>les bottes</b> – ботуши.'],
  ['👡','les sandales',['les bottes','les escarpins','les baskets'],'<b>les sandales</b> – сандали.'],
- ['🥿','les ballerines',['les bottes','les baskets','les sandales'],'<b>les ballerines</b> – обувки без ток (балеринки).'],
- ['👞','les chaussures de ville',['les baskets','les sandales','les bottes'],'<b>les chaussures de ville</b> – официални обувки (кожени).']];
-const DEFS=[['La taille des chaussures, c’est…','la pointure',['la teinte','le talon','le modèle'],'<b>la pointure</b> – номер на обувката: « Je chausse du 38. »'],
- ['Une couleur, c’est aussi…','une teinte',['une pointure','un talon','un bout'],'<b>une teinte</b> = une couleur (« en trois teintes »).'],
- ['« C’est très cher » = …','Le prix est élevé.',['Le prix est bas.','C’est en solde.','C’est gratuit.'],'<b>un prix élevé</b> = висока цена.'],
+ ['🥿','les ballerines',['les bottes','les baskets','les sandales'],'<b>les ballerines</b> – балеринки (обувки без ток).'],
+ ['👞','les chaussures de ville',['les baskets','les sandales','les tongs'],'<b>les chaussures de ville</b> – официални обувки.'],
+ ['🩴','les tongs',['les bottes','les escarpins','les chaussons'],'<b>les tongs</b> – джапанки.'],
+ ['🥾','les chaussures de randonnée',['les escarpins','les ballerines','les tongs'],'<b>les chaussures de randonnée</b> – туристически обувки.']];
+const DEFS=[['La taille des chaussures, c’est…','la pointure',['la teinte','le talon','la caisse'],'<b>la pointure</b> – номер на обувката: « Je chausse du 38. »'],
+ ['La taille des vêtements, c’est…','la taille',['la pointure','le prix','la semelle'],'<b>la taille</b> – за дрехи; <b>la pointure</b> – за обувки.'],
+ ['Où est-ce qu’on paie ?','à la caisse',['à la vitrine','au rayon','à la cabine'],'<b>la caisse</b> – касата.'],
+ ['La personne qui travaille dans le magasin, c’est…','le vendeur / la vendeuse',['le client / la cliente','le caissier du cinéma','le directeur de l’école'],'<b>le vendeur / la vendeuse</b> – продавач / продавачка.'],
+ ['La personne qui achète, c’est…','le client / la cliente',['le vendeur / la vendeuse','le patron','le livreur'],'<b>le client / la cliente</b> – клиент.'],
+ ['Les prix sont plus bas en janvier et en juillet : ce sont…','les soldes',['les vacances','les cadeaux','les tailles'],'<b>les soldes</b> – разпродажби.'],
+ ['On regarde les chaussures derrière la grande fenêtre du magasin : c’est…','la vitrine',['la caisse','la cabine','la semelle'],'<b>la vitrine</b> – витрината.'],
+ ['On essaie les vêtements dans…','la cabine d’essayage',['la vitrine','la caisse','le rayon'],'<b>la cabine d’essayage</b> – пробната.'],
+ ['La partie haute sous le pied, derrière, c’est…','le talon',['le lacet','la semelle','le bout'],'<b>le talon</b> – токът (haut / bas).'],
+ ['On attache les baskets avec…','les lacets',['les talons','les semelles','les teintes'],'<b>les lacets</b> – връзките.'],
+ ['La partie de la chaussure qui touche le sol, c’est…','la semelle',['le lacet','le bout','la teinte'],'<b>la semelle</b> – подметката.'],
+ ['Une couleur, c’est aussi…','une teinte',['une pointure','une semelle','une paire'],'<b>une teinte</b> = une couleur.'],
+ ['Deux chaussures ensemble, c’est…','une paire',['un couple','une double','une taille'],'<b>une paire de chaussures</b> – чифт обувки.'],
  ['« Je me sens bien dans ces chaussures » = …','Je suis à l’aise.',['Je suis pressée.','J’ai mal aux pieds.','Je suis en retard.'],'<b>être à l’aise</b> – чувствам се удобно.'],
- ['« Je veux » = …','J’ai envie de…',['J’ai besoin de…','J’ai peur de…','J’ai mal à…'],'<b>avoir envie de</b> – искам, имам желание.'],
- ['« Je préfère » = …','Ma préférence irait à…',['Je déteste…','Je ne sais pas…','Je cherche…'],'<b>ma préférence irait à</b> = je préfère (учтиво).'],
- ['« Porter avec » = …','Mettre avec',['Acheter avec','Payer avec','Changer avec'],'<b>mettre avec</b> – нося с (комбинирам с).'],
- ['« Changer de style » = …','Changer de look',['Changer de pied','Changer de caisse','Changer de prix'],'<b>changer de look</b> – сменям визията си.'],
- ['La partie haute sous la chaussure, c’est…','le talon',['le bout','la pointure','la semelle'],'<b>le talon</b> – токът (haut / bas).'],
- ['« Pointu » ou « rond », c’est…','le bout',['le talon','le prix','la teinte'],'<b>le bout</b> – върхът на обувката: à bout rond / pointu.']];
-const VF=[['La cliente cherche une paire d’escarpins.','Vrai',['Faux'],'Тя търси <b>escarpins</b> за специален повод.'],
- ['La cliente chausse du 38.','Vrai',['Faux'],'« Je chausse du 38. »'],
- ['Les chaussures à bouts ronds sont à la mode.','Faux',['Vrai'],'Продавачката казва, че вече <b>не са</b> на мода.'],
- ['La vendeuse montre deux modèles.','Faux',['Vrai'],'Тя показва <b>три</b> модела.'],
- ['Le premier modèle est très fin et très pointu.','Vrai',['Faux'],'Първият модел е много тънък и остър.'],
- ['Le deuxième modèle n’est pas cher.','Faux',['Vrai'],'Вторият е <b>скъп</b> – колекционен модел.'],
- ['La cliente achète le premier modèle.','Faux',['Vrai'],'Тя купува <b>третия</b> модел.'],
- ['Le troisième modèle a des talons très hauts.','Vrai',['Faux'],'Третият модел е с много висок ток и е елегантен.'],
- ['La cliente n’est pas à l’aise dans les escarpins.','Faux',['Vrai'],'Тя е <b>много удобно</b>: « je suis très à l’aise ».'],
- ['La vendeuse est très polie.','Vrai',['Faux'],'Тя е учтива: « Bonne journée ».']];
+ ['Le petit papier qu’on reçoit après avoir payé, c’est…','le ticket de caisse',['la carte bancaire','l’étiquette','le billet de train'],'<b>le ticket de caisse</b> – касовата бележка.']];
+const FILL=[['Je chausse du 39. C’est ma ___ .','pointure',['taille','caisse','teinte'],'обувки → <b>pointure</b>.'],
+ ['Avant 40 €, maintenant 20 € : ces chaussures sont en ___ .','solde',['caisse','vitrine','cuir'],'<b>en solde</b> – намалени.'],
+ ['Pour courir, je mets des ___ .','baskets',['escarpins','tongs','chaussons'],'<b>les baskets</b> – за спорт.'],
+ ['En hiver, quand il neige, je porte des ___ .','bottes',['tongs','sandales','ballerines'],'<b>les bottes</b> – за зимата.'],
+ ['À la plage, je mets des ___ .','tongs',['bottes','chaussures de ville','chaussures de randonnée'],'<b>les tongs</b> – за плажа.'],
+ ['Ces chaussures sont trop petites, elles sont ___ .','serrées',['larges','confortables','pointues'],'<b>serré(e)s</b> – стягат.'],
+ ['Ces chaussures sont trop grandes, je voudrais une pointure plus ___ .','petite',['grande','chère','longue'],'по-малък номер: <b>plus petite</b>.'],
+ ['Je voudrais une ___ de sandales, s’il vous plaît.','paire',['pointure','taille','caisse'],'<b>une paire de</b> – чифт.'],
+ ['Vous payez par carte ou en ___ ?','espèces',['soldes','cuir','vitrine'],'<b>en espèces</b> – в брой.'],
+ ['Ces chaussures sont en ___ : c’est une matière naturelle.','cuir',['plastique','papier','verre'],'<b>en cuir</b> – кожени.'],
+ ['Pour un mariage, elle met des ___ à talons hauts.','escarpins',['baskets','tongs','chaussures de randonnée'],'<b>escarpins</b> – за официален повод.'],
+ ['Elles ne sont pas chères, elles sont ___ .','bon marché',['à la mode','pointues','serrées'],'<b>bon marché</b> – евтини.']];
+const CONTR=[['cher ↔ ?','bon marché',['élégant','à la mode','confortable'],'<b>cher</b> ↔ <b>bon marché</b>.'],
+ ['à talons hauts ↔ ?','plat',['pointu','serré','cher'],'<b>à talons hauts</b> ↔ <b>plat</b>.'],
+ ['pointu ↔ ?','rond',['plat','large','léger'],'<b>un bout pointu</b> ↔ <b>un bout rond</b>.'],
+ ['à la mode ↔ ?','démodé',['élégant','neuf','cher'],'<b>à la mode</b> ↔ <b>démodé</b>.'],
+ ['serré ↔ ?','large',['étroit','petit','pointu'],'<b>serré</b> ↔ <b>large</b>.'],
+ ['confortable ↔ ?','inconfortable',['élégant','léger','à l’aise'],'<b>confortable</b> ↔ <b>inconfortable</b>.'],
+ ['léger ↔ ?','lourd',['large','cher','haut'],'<b>léger</b> ↔ <b>lourd</b>.']];
 const PHR=[['Продавачката предлага помощ.','Je peux vous aider ?',['Je chausse du 38.','Combien ça coûte ?','Je peux essayer ?'],'Продавачът: <b>Je peux vous aider ?</b>'],
  ['Продавачката пита за номера.','Quelle est votre pointure ?',['Quelle est votre couleur ?','Quel âge avez-vous ?','Où est la caisse ?'],'<b>Quelle est votre pointure ?</b>'],
- ['Казвате номера си: 39.','Je chausse du 39.',['Je porte le 39.','J’ai 39 ans.','Je suis 39.'],'<b>Je chausse du…</b> + номер.'],
- ['Искате да пробвате обувките.','Je peux les essayer ?',['Je peux les payer ?','Je peux les laisser ?','Je peux les changer ?'],'<b>essayer</b> – пробвам.'],
+ ['Казвате номера си: 39.','Je chausse du 39.',['J’ai 39 ans.','Je suis 39.','C’est 39 euros.'],'<b>Je chausse du…</b> + номер.'],
+ ['Казвате какво търсите.','Je cherche une paire de baskets.',['Je vous laisse passer en caisse.','Ça vous va très bien.','Vous payez par carte ?'],'<b>Je cherche…</b> – търся…'],
+ ['Искате да пробвате обувките.','Je peux les essayer ?',['Je peux les payer ?','Je peux les laisser ?','Je peux les acheter hier ?'],'<b>essayer</b> – пробвам.'],
  ['Продавачката казва, че ви стоят добре.','Ça vous va très bien.',['Ça vous coûte très cher.','Vous avez raison.','Bonne journée.'],'<b>Ça vous va bien</b> – стои ви добре.'],
  ['Питате за цената.','Combien coûtent ces chaussures ?',['Quelle est votre pointure ?','Où sont ces chaussures ?','Comment sont ces chaussures ?'],'<b>Combien coûte / coûtent… ?</b>'],
- ['Продавачката ви изпраща към касата.','Je vous laisse passer en caisse.',['Je vous montre les nouveaux modèles.','Quelle est votre pointure ?','Je peux vous aider ?'],'<b>passer en caisse</b> – отивам на касата.'],
- ['Не знаете още какво искате.','Je ne sais pas encore.',['Je chausse du 38.','C’est très bien.','Je le prends.'],'<b>Je ne sais pas encore.</b>'],
- ['Решавате да купите обувките.','Je les prends !',['Je les essaie.','Je les cherche.','Je les laisse.'],'<b>Je les prends</b> – взимам ги.']];
-const COMP16=[['Ces chaussures ne sont pas pareilles. Elles sont…','différentes',['les mêmes','pareilles','identiques'],'≠ → <b>différent(e)s</b>.'],
- ['J’ai ___ pull que toi ! (=)','le même',['la même','les mêmes','pareil'],'pull е м.р. → <b>le même</b>.'],
+ ['Искате друг номер.','Vous avez la pointure au-dessus ?',['Vous avez la caisse au-dessus ?','Vous avez une autre vitrine ?','Vous êtes en solde ?'],'<b>la pointure au-dessus / au-dessous</b> – по-голям / по-малък номер.'],
+ ['Питате дали има друг цвят.','Vous les avez en noir ?',['Vous êtes en noir ?','Vous chaussez en noir ?','Vous payez en noir ?'],'<b>Vous les avez en + цвят ?</b>'],
+ ['Не сте решили още.','Je vais réfléchir.',['Je les prends !','Je chausse du 38.','C’est trop petit.'],'<b>Je vais réfléchir.</b> – ще помисля.'],
+ ['Решавате да купите обувките.','Je les prends !',['Je les essaie.','Je les cherche.','Je les laisse.'],'<b>Je les prends</b> – взимам ги.'],
+ ['Продавачката пита как ще платите.','Vous payez par carte ou en espèces ?',['Vous chaussez du combien ?','Vous cherchez quelque chose ?','Vous les essayez ?'],'<b>par carte / en espèces</b> – с карта / в брой.']];
+const COMP16=[['Ces deux paires ne sont pas pareilles. Elles sont…','différentes',['les mêmes','pareilles','identiques'],'≠ → <b>différent(e)s</b>.'],
+ ['J’ai ___ sac que toi ! (=)','le même',['la même','les mêmes','pareil'],'sac е м.р. → <b>le même</b>.'],
  ['Tu as ___ robe que moi ! (=)','la même',['le même','les mêmes','pareille'],'robe е ж.р. → <b>la même</b>.'],
- ['Cette robe ressemble ___ robes de ma grand-mère.','aux',['à les','des','que les'],'ressembler <b>à</b> + les = <b>aux</b>.'],
- ['Ce pull rouge ressemble ___ pull de Janine.','au',['à le','du','que le'],'ressembler <b>à</b> + le = <b>au</b>.'],
- ['Quelle jupe choisir ? Elles sont toutes…','pareilles',['différent','même','ressemblent'],'еднакви = <b>pareilles</b> (ж.р. мн.ч.).']];
+ ['Nous avons ___ baskets ! (=)','les mêmes',['le même','la même','pareils'],'мн.ч. → <b>les mêmes</b>.'],
+ ['Ces bottes ressemblent ___ bottes de ma sœur.','aux',['à les','des','que les'],'ressembler <b>à</b> + les = <b>aux</b>.'],
+ ['Ce modèle ressemble ___ modèle de l’année dernière.','au',['à le','du','que le'],'ressembler <b>à</b> + le = <b>au</b>.'],
+ ['Les escarpins sont ___ confortables que les baskets. (−)','moins',['plus','aussi','autant'],'<b>moins … que</b>.'],
+ ['Les bottes sont ___ chères que les tongs. (+)','plus',['moins','aussi','très'],'<b>plus … que</b>.']];
 const L3={
-  vocab(){const [e,a,w,ex]=rnd(SHOES);return {type:'Les chaussures',flag:e,text:'C’est…',a,o:shuffle([a,...w]),ex}},
+  vocab(){const [e,a,w,ex]=rnd(SHOES);return {type:'Les chaussures',flag:e,text:'Ce sont…',a,o:shuffle([a,...w]),ex}},
   def(){return fromBank('Vocabulaire','📖',rnd(DEFS))},
-  vf(){return fromBank('Vrai ou faux ?','👠',rnd(VF))},
+  fill(){return fromBank('Complétez','✏️',rnd(FILL))},
+  contr(){return fromBank('Le contraire','↔️',rnd(CONTR))},
   phrase(){return fromBank('Au magasin','🛍️',rnd(PHR))},
   comp(){return fromBank('Comparer','⚖️',rnd(COMP16))}
 };
@@ -451,7 +473,7 @@ function cmpQ(){const [s,adj,sym,o,pl]=rnd(CMP);const v=pl?'sont':'est';const q=
   const f=w=>`${w} ${adj} ${q}`.replace(' ’','’');
   const a=f(sym==='>'?'plus':sym==='<'?'moins':'aussi');
   const o4=[f('plus'),f('moins'),f('aussi'),`le plus ${adj} ${q}`];
-  return {type:'Comparez !',flag:sym==='>'?'➕':sym==='<'?'➖':'🟰',text:`${s} (${sym}) ${adj} – ${o}\n${s} ${v} ___ ${o}.`,a:a.trim(),o:shuffle(o4.map(x=>x.trim())),
+  return {type:'Comparez !',flag:sym==='>'?'➕':sym==='<'?'➖':'=',text:`${s} (${sym}) ${adj} – ${o}\n${s} ${v} ___ ${o}.`,a:a.trim(),o:shuffle(o4.map(x=>x.trim())),
     ex:'<b>plus</b> (+), <b>aussi</b> (=), <b>moins</b> (−) + прилагателно + <b>que</b>.'}}
 const L4={
   compar:cmpQ,
@@ -509,7 +531,7 @@ document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{
 try{const n=localStorage.getItem('defi-nom');if(n)$('nom').value=n}catch(e){}
 $('go').onclick=()=>{try{$('nom').blur()}catch(e){};name=$('nom').value.trim()||'Élève';try{localStorage.setItem('defi-nom',name)}catch(e){}
   $('menu-title').textContent=`Bonjour, ${name} !`;
-  $('menu-sub').textContent=['','9e · Leçon 1 · Pays et nationalités','9e · Leçon 2 · être + verbes en -er','11e · Au magasin de chaussures','11e · Les degrés de comparaison','Le verbe être'][lesson];show('s-menu')};
+  $('menu-sub').textContent=['','9e · Leçon 1 · Pays et nationalités','9e · Leçon 2 · être + verbes en -er','Au magasin · Chaussures et shopping','11e · Les degrés de comparaison','Le verbe être'][lesson];show('s-menu')};
 $('back').onclick=()=>show('s-start');
 $('m-train').onclick=()=>start('train');$('m-chrono').onclick=()=>start('chrono');
 $('r-chrono').onclick=()=>start('chrono');$('r-menu').onclick=()=>show('s-menu');
@@ -517,7 +539,7 @@ $('r-chrono').onclick=()=>start('chrono');$('r-menu').onclick=()=>show('s-menu')
 function gen(){
   const G=[null,L1,L2,L3,L4,L5][lesson];
   let types=[null,['masc','fem','fem','agree','agree','star','star','dialog'],['conj','conj','conj','pron','dice','transl','transl'],
-    ['vocab','vocab','def','def','vf','vf','phrase','phrase','comp'],['compar','compar','compar','sup','sup','irr','irr','expr','pareil'],['conj','conj','conj','pron','pron','neg','neg','transl','transl']][lesson];
+    ['vocab','vocab','def','def','fill','fill','contr','phrase','phrase','comp'],['compar','compar','compar','sup','sup','irr','irr','expr','pareil'],['conj','conj','conj','pron','pron','neg','neg','transl','transl']][lesson];
   if($('sound').checked&&canSpeak&&(lesson<=2||lesson===5)) types=types.concat(['listen','listen']);
   let q, guard=0;
   do{q=G[rnd(types)]();guard++}while((seen.has(q.text+'|'+q.a)||(cur&&q.text===cur.text))&&guard<60);
@@ -564,7 +586,7 @@ function pick(btn,t){
 $('q-next').onclick=()=>{if(qi>=12)end();else next()};
 function end(){
   clearInterval(timer);if(canSpeak)try{speechSynthesis.cancel()}catch(e){}
-  $('r-name').textContent=`${name} · ${['','9e L1','9e L2','11e Magasin','11e Comparer','être'][lesson]} · ${mode==='train'?'Entraînement':'Défi chrono'}`;
+  $('r-name').textContent=`${name} · ${['','9e L1','9e L2','Au magasin','11e Comparer','être'][lesson]} · ${mode==='train'?'Entraînement':'Défi chrono'}`;
   $('r-score').textContent=mode==='train'?`${correct}/12`:score;
   const pct=answered?correct/answered:0;
   $('r-stars').textContent=pct>=.9?'⭐⭐⭐':pct>=.7?'⭐⭐':pct>=.4?'⭐':'💪';
@@ -582,7 +604,7 @@ function end(){
 /* фиксиран урок */
 (function(){lesson=3;document.querySelectorAll('[data-lesson]').forEach(b=>{b.classList.toggle('sel',+b.dataset.lesson===3)});
 const ch=document.querySelector('.choice');ch.style.display='none';ch.previousElementSibling.style.display='none';
-$('back').style.display='none';document.querySelector('.toggle').style.display='none';document.querySelector('.hero p').textContent='Au magasin de chaussures';})();
+$('back').style.display='none';document.querySelector('.toggle').style.display='none';document.querySelector('.hero p').textContent='Au magasin – chaussures et shopping';})();
 </script>
 </body>
 </html>
