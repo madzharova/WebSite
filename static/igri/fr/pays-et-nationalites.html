@@ -155,6 +155,10 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .fl-inline{height:1em;width:auto;vertical-align:-.15em;border-radius:2px;box-shadow:0 0 0 1px rgba(20,33,61,.15)}
 
 /* ===== QR код и режим „Отбори“ ===== */
+.qexit{font:inherit;font-weight:800;font-size:15px;color:var(--blue);background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.qexit:hover{border-color:var(--blue)}
+.top{gap:8px}
+@media (min-width:760px){.qexit{font-size:clamp(15px,2.2vh,24px);padding:clamp(5px,.8vh,10px) clamp(10px,1.2vw,18px)}}
 .qrbtn{font-size:17px}
 .qr{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,33,61,.72)}
 .qr[hidden]{display:none}
@@ -244,6 +248,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
   <!-- QUIZ -->
   <section class="screen" id="s-quiz">
     <div class="top">
+      <button class="qexit" id="q-exit" title="Към менюто (Esc)">← Menu</button>
       <span class="badge" id="q-count">1 / 12</span>
       <span class="timer" id="q-timer"></span>
       <div class="tscore" id="q-teams"></div>
@@ -260,7 +265,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
     <div class="combo" id="q-combo"></div>
     <div class="answers" id="q-answers"></div>
     <div class="feedback" id="q-feedback"></div>
-    <p class="keyhint">⌨️ Клавиши: 1–4 за отговор · Enter за „Suivant“</p>
+    <p class="keyhint">⌨️ Клавиши: 1–4 за отговор · Enter за „Suivant“ · Esc – към менюто</p>
     <button class="btn" id="q-next" style="display:none">Suivant ➜</button>
   </section>
 
@@ -565,6 +570,7 @@ document.addEventListener('keydown',e=>{
   const on=id=>$(id).classList.contains('on');
   if(e.target&&e.target.tagName==='INPUT'){if(!on('s-start')){e.target.blur()}else{if(e.key==='Enter'){e.preventDefault();$('go').click()}return}}
   if(on('s-quiz')){
+    if(e.key==='Escape'){e.preventDefault();quitGame();return}
     const n=parseInt(e.key,10);
     if(n>=1&&n<=9&&!locked){const b=document.querySelectorAll('.ans')[n-1];if(b){e.preventDefault();b.click()}return}
     if((e.key==='Enter'||e.key===' ')&&$('q-next').style.display!=='none'){e.preventDefault();$('q-next').click()}
@@ -692,6 +698,8 @@ function pick(btn,t){
     setTimeout(()=>{if(tLeft>0)next()},ok?450:1100);
   }
 }
+function quitGame(){clearInterval(timer);if(canSpeak)try{speechSynthesis.cancel()}catch(e){};locked=true;show('s-menu')}
+$('q-exit').onclick=quitGame;
 $('q-next').onclick=()=>{if(qi>=(mode==='teams'?tN*tPer:12))end();else next()};
 function end(){
   clearInterval(timer);if(canSpeak)try{speechSynthesis.cancel()}catch(e){}
@@ -715,7 +723,7 @@ function end(){
 /* фиксиран урок */
 (function(){lesson=1;document.querySelectorAll('[data-lesson]').forEach(b=>{b.classList.toggle('sel',+b.dataset.lesson===1)});
 const ch=document.querySelector('.choice');ch.style.display='none';ch.previousElementSibling.style.display='none';
-$('back').style.display='none';document.querySelector('.hero p').textContent='Pays et nationalités';})();
+$('back').textContent='← Début (Начало)';document.querySelector('.hero p').textContent='Pays et nationalités';})();
 </script>
 </body>
 </html>
