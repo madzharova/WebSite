@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap">
 <style>
 :root{
-  --navy:#14213D; --cream:#F4F9F9; --blue:#1F6E71; --red:#A95A61; --gold:#F2B134;
-  --green:#1F8A5B; --soft:#4A5568; --card:#FFFFFF; --line:#D2E8E9;
+  --navy:#14213D; --cream:#FAF8F5; --blue:#1F6E71; --red:#A95A61; --gold:#F2B134;
+  --green:#1F8A5B; --soft:#4A5568; --card:#FFFFFF; --line:#E3DDD0;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--cream);color:var(--navy);font-family:'Nunito',Arial,sans-serif;min-height:100%}
@@ -30,10 +30,13 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .pill{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;text-align:center;font:inherit;color:var(--navy);cursor:pointer}
 .pill b{display:block;font-family:'Rubik',Arial,sans-serif;font-size:18px}
 .pill small{color:var(--soft);font-size:13px}
-.pill.sel{border-color:var(--blue);background:#DCF1F2;box-shadow:0 0 0 2px var(--blue) inset}
+.pill.sel{border-color:var(--blue);background:#F3EFE6;box-shadow:0 0 0 2px var(--blue) inset}
 .toggle{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .toggle input{width:22px;height:22px;accent-color:var(--blue)}
 .btn{font:inherit;font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:20px;border:0;border-radius:16px;padding:16px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #165053}
+/* „Suivant“ – кух бутон, за да не спори със зеленото на верния отговор; запълва се при посочване */
+#q-next{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+#q-next:hover,#q-next:focus-visible{background:var(--blue);color:#fff}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #165053}
 .btn.red{background:var(--red);box-shadow:0 4px 0 #8F4A51}
 .btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #B07D14}
@@ -48,7 +51,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .badge{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px}
 .timer{font-family:'Rubik',Arial,sans-serif;font-size:22px}
 .timer.low{color:var(--red)}
-.progress{height:10px;background:#D2E8E9;border-radius:6px;overflow:hidden}
+.progress{height:10px;background:#E3DDD0;border-radius:6px;overflow:hidden}
 .progress div{height:100%;background:var(--gold);width:0;transition:width .3s}
 .qcard{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 2px 0 var(--line);border:2px solid var(--line);text-align:center}
 .qtype{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
@@ -62,7 +65,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .ans.no{background:var(--red);border-color:var(--red);color:#fff}
 .ans[disabled]{cursor:default}
 .ans{position:relative}
-.ans .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#DCF1F2;color:var(--soft);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ans .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#F0EBE0;color:#7D6F5C;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .ans.ok .key,.ans.no .key{background:rgba(255,255,255,.25);color:#fff}
 .keyhint{text-align:center;font-size:13px;color:var(--soft)}
 .feedback{border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.4;display:none}
@@ -85,6 +88,9 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .review ul{padding-left:18px;margin:0}
 .small{font-size:13px;color:var(--soft);text-align:center}
 .spacer{flex:1}
+/* началният екран без поле за име – съдържанието е центрирано, без празно място */
+#s-start{justify-content:center}
+#s-start .spacer{flex:0 0 28px}
 
 /* ===== Адаптивност: телефон · лаптоп · проектор ===== */
 .app{min-height:100vh;min-height:100svh}
@@ -202,8 +208,6 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
       <h1>Le Défi<br><span>du français</span></h1>
       <p>Френски език · 9. и 11. клас</p>
     </div>
-    <label for="nom">Ton nom ou ton équipe <span style="font-weight:600;color:var(--soft)">(Име или отбор – по избор)</span></label>
-    <input type="text" id="nom" maxlength="20" placeholder="ex. Maria · Équipe 1" autocomplete="off">
     <label>Choisis la leçon (Избери урок)</label>
     <div class="choice">
       <button class="pill sel" data-lesson="1"><b>9e · Leçon 1</b><small>Pays et nationalités</small></button>
@@ -609,9 +613,8 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 
 document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('[data-lesson]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');lesson=+b.dataset.lesson});
-try{const n=localStorage.getItem('defi-nom');if(n)$('nom').value=n}catch(e){}
-$('go').onclick=()=>{try{$('nom').blur()}catch(e){};name=$('nom').value.trim()||'Élève';try{localStorage.setItem('defi-nom',name)}catch(e){}
-  $('menu-title').textContent=`Bonjour, ${name} !`;
+$('go').onclick=()=>{
+  $('menu-title').textContent='Bonjour !';
   $('menu-sub').textContent=['','9e · Leçon 1 · Pays et nationalités','9e · Leçon 2 · être + verbes en -er','Au magasin · Chaussures et shopping','11e · Les degrés de comparaison','Le verbe être'][lesson];show('s-menu')};
 $('back').onclick=()=>show('s-start');
 $('m-train').onclick=()=>start('train');$('m-chrono').onclick=()=>start('chrono');
@@ -734,7 +737,7 @@ function end(){
   clearInterval(timer);if(canSpeak)try{speechSynthesis.cancel()}catch(e){}
   if(mode==='teams')return endTeams();
   document.querySelector('#s-result .small').style.display='';
-  $('r-name').textContent=`${name} · ${['','9e L1','9e L2','Au magasin','11e Comparer','être'][lesson]} · ${mode==='train'?'Entraînement':'Défi chrono'}`;
+  $('r-name').textContent=`${['','9e L1','9e L2','Au magasin','11e Comparer','être'][lesson]} · ${mode==='train'?'Entraînement':'Défi chrono'}`;
   $('r-score').textContent=mode==='train'?`${correct}/12`:score;
   const pct=answered?correct/answered:0;
   $('r-stars').textContent=pct>=.9?'⭐⭐⭐':pct>=.7?'⭐⭐':pct>=.4?'⭐':'💪';

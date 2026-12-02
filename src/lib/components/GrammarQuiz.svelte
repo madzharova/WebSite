@@ -169,11 +169,11 @@
 	/* Разположението следва образеца „Граматична-норма-упражнения.html“; системни шрифтове – работи офлайн.
 	   Цветовете – от сайта: бледосиньо и корал (28.11.2026), без бежово и кафяво. */
 	.quiz {
-		--bg: #f4f9f9;
+		--bg: #faf8f5; /* кремавият фон на сайта – като картите в Портфолио */
 		--card: #ffffff;
 		--ink: #1f2430;
 		--soft: #4a5060;
-		--line: #d2e8e9;
+		--line: #e3ddd0; /* топла светла линия – като в Портфолио */
 		--ok: #2e7d4f;
 		--okbg: #d8efdd;
 		--no: #a8323f;
@@ -191,7 +191,7 @@
 		margin: 8px 0 40px;
 		background: var(--bg);
 		color: var(--ink);
-		border: 1.5px solid #c9d9e4;
+		border: 1px solid var(--line);
 		border-radius: 18px;
 		overflow: hidden;
 		font: var(--fs) / 1.45 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -199,7 +199,7 @@
 	.quiz.lilac { --c: #dcd6f0; --l: #eeebf8; --d: #4e4380; }
 	.quiz.green { --c: #cfe3d4; --l: #e7f1ea; --d: #34604a; }
 	.quiz.blue { --c: #cde0ee; --l: #e6f0f7; --d: #2a5878; }
-	.quiz.active { box-shadow: 0 0 0 4px var(--l); }
+	.quiz.active { box-shadow: none; }
 	.quiz.bare { --fs: inherit; height: 100%; min-height: 0; margin: 0; border: 0; border-radius: 0; }
 	.quiz.bare.active { box-shadow: none; }
 	.quiz.full {
@@ -220,8 +220,8 @@
 		gap: 0.8em;
 		flex-wrap: wrap;
 		padding: 0.55em 1.6em;
-		background: var(--c);
-		border-bottom: 2px solid var(--d);
+		background: transparent;
+		border-bottom: 1px solid var(--line);
 	}
 	.title { margin: 0 auto 0 0; font: 700 1em/1.2 Georgia, 'Times New Roman', serif; }
 	/* Вграден в страницата: заглавието вече е над теста – показва се само на цял екран */
@@ -229,7 +229,8 @@
 	.quiz:not(.full) .kbd-state { margin-left: auto; }
 	.kbd-state { font-size: 0.7em; color: var(--soft); }
 	.tab {
-		border: 2px solid var(--d);
+		border: 1px solid var(--line); /* второстепенни бутони – тънка светла рамка */
+		color: var(--d);
 		background: var(--card);
 		border-radius: 999px;
 		padding: 0.2em 0.9em;
@@ -246,7 +247,7 @@
 	.col { overflow: auto; padding-right: 0.3em; }
 	.meta { font-size: 0.72em; font-weight: 700; color: var(--accent); margin: 0 0 0.3em; }
 	.q { font: 700 1.15em/1.3 Georgia, 'Times New Roman', serif; margin: 0 0 0.6em; text-wrap: balance; color: var(--ink); }
-	.p { background: var(--card); border-left: 6px solid var(--c); padding: 0.6em 0.9em; margin: 0 0 0.8em; border-radius: 6px; }
+	.p { background: var(--card); border: 1px solid var(--line); /* без цветна черта – като картите */ padding: 0.6em 0.9em; margin: 0 0 0.8em; border-radius: 14px; }
 	.p :global(u) { text-decoration-thickness: 2px; text-underline-offset: 4px; }
 	.opts { display: grid; gap: 0.5em; }
 	.opt {
@@ -256,8 +257,8 @@
 		text-align: left;
 		width: 100%;
 		background: var(--card);
-		border: 2px solid var(--line);
-		border-radius: 12px;
+		border: 1px solid var(--line);
+		border-radius: 14px;
 		padding: 0.5em 0.8em;
 		min-height: 44px;
 	}
@@ -269,8 +270,8 @@
 		border-radius: 50%;
 		display: grid;
 		place-items: center;
-		background: var(--l);
-		color: var(--accent);
+		background: #f0ebe0; /* бежово кръгче в тона на сайта */
+		color: #7d6f5c; /* топло сиво-бежова буква на бежово кръгче */
 		font-weight: 800;
 	}
 	.opt .tx { padding-top: 0.12em; }
@@ -290,8 +291,8 @@
 	.opt.yes .st, .opt.yes .k { background: var(--ok); color: #fff; }
 	.panel {
 		background: var(--card);
-		border: 2px solid var(--line);
-		border-radius: 14px;
+		border: 1px solid var(--line);
+		border-radius: 18px;
 		padding: 1em 1.2em;
 		min-height: 100%;
 		font-size: 0.9em;
@@ -329,16 +330,18 @@
 		gap: 0.8em;
 		flex-wrap: wrap;
 		padding: 0.5em 1.6em;
-		border-top: 2px solid var(--line);
-		background: var(--card);
+		border-top: 1px solid var(--line);
+		background: transparent;
 		font-size: 0.8em;
 	}
-	.nav { border: 2px solid var(--d); background: var(--card); border-radius: 10px; padding: 0.25em 0.8em; font-weight: 700; min-height: 44px; }
-	.nav.main { background: var(--d); color: #fff; }
+	.nav { border: 1px solid var(--line); color: var(--d); background: var(--card); border-radius: 10px; padding: 0.25em 0.8em; font-weight: 700; min-height: 44px; }
+	.nav.main { background: var(--card); border: 1.5px solid var(--d); color: var(--d); } /* кух – не спори със зеленото на верния отговор */
+	.nav.main:hover:not(:disabled) { background: var(--d); color: #fff; }
+	.tab:hover:not(:disabled), .nav:not(.main):hover:not(:disabled) { border-color: var(--d); }
 	.dots { display: flex; gap: 0.3em; flex-wrap: wrap; margin: 0 auto; }
-	.dot { width: 1.9em; height: 1.9em; border-radius: 50%; border: 2px solid var(--d); background: var(--card); font-size: 0.75em; font-weight: 700; padding: 0; }
+	.dot { width: 1.9em; height: 1.9em; border-radius: 50%; border: 1px solid var(--line); color: var(--d); background: var(--card); font-size: 0.75em; font-weight: 700; padding: 0; }
 	.dot.done { background: var(--c); }
-	.dot[aria-current='true'] { background: var(--d); color: #fff; }
+	.dot[aria-current='true'] { background: var(--d); border-color: var(--d); color: #fff; }
 	.help { position: absolute; inset: 0; background: rgb(20 24 32 / 0.55); display: grid; place-items: center; z-index: 5; }
 	.help .box { background: var(--card); border-radius: 16px; padding: 1.2em 1.6em; max-width: min(900px, 92%); font-size: 0.9em; }
 	.help h2 { margin: 0 0 0.5em; font-family: Georgia, serif; font-size: 1.3em; }

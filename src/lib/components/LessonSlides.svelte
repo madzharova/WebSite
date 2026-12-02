@@ -119,11 +119,11 @@
 <style>
 	/* Цветовете и шрифтовете – като в GrammarQuiz (бледосиньо, синьото на сайта, корал); системни шрифтове. */
 	.lesson {
-		--bg: #f4f9f9;
+		--bg: #faf8f5; /* кремавият фон на сайта */
 		--card: #ffffff;
 		--ink: #1f2430;
 		--soft: #4a5060;
-		--line: #d2e8e9;
+		--line: #e3ddd0;
 		--c: #dcf1f2;
 		--l: #f7e9ea;
 		--d: #1f6e71;
@@ -136,12 +136,12 @@
 		margin: 8px 0 40px;
 		background: var(--bg);
 		color: var(--ink);
-		border: 1.5px solid #c9d9e4;
+		border: 1px solid var(--line);
 		border-radius: 18px;
 		overflow: hidden;
 		font: var(--fs) / 1.45 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
 	}
-	.lesson.active { box-shadow: 0 0 0 4px var(--l); }
+	.lesson.active { box-shadow: none; }
 	.lesson.full {
 		--fs: clamp(18px, 1.75vw, 36px);
 		height: 100vh;
@@ -160,8 +160,8 @@
 		align-items: center;
 		gap: 0.8em;
 		padding: 0.5em 1.2em;
-		background: var(--c);
-		border-bottom: 2px solid var(--d);
+		background: transparent;
+		border-bottom: 1px solid var(--line);
 	}
 	.stages { display: flex; gap: 0.35em; flex: 1; overflow-x: auto; }
 	.st {
@@ -183,19 +183,20 @@
 		border-radius: 50%;
 		display: grid;
 		place-items: center;
-		background: var(--card);
-		color: var(--accent);
+		background: #f0ebe0;
+		color: #7d6f5c;
 		font-weight: 800;
 	}
 	.st .lb { display: grid; line-height: 1.15; }
 	.st small { color: var(--soft); font-size: 0.85em; }
-	.st:hover { border-color: var(--d); }
-	.st.past .n { background: var(--d); color: #fff; }
-	.st.on { background: var(--card); border-color: var(--d); }
-	.st.on .n { background: var(--accent); color: #fff; }
+	.st:hover { border-color: var(--line); }
+	.st.past .n { background: #e3ddd0; color: var(--ink); }
+	.st.on { background: var(--card); border-color: var(--line); }
+	.st.on .n { background: var(--d); color: #fff; }
 	.tab {
 		flex: none;
-		border: 2px solid var(--d);
+		border: 1px solid var(--line);
+		color: var(--d);
 		background: var(--card);
 		border-radius: 999px;
 		padding: 0.2em 0.9em;
@@ -213,8 +214,8 @@
 		margin: 0.4em 0 0.8em;
 		padding: 0.6em 0.9em;
 		background: var(--card);
-		border-left: 8px solid var(--c);
-		border-radius: 8px;
+		border: 1px solid var(--line);
+		border-radius: 14px;
 		font: 1.45em/1.5 Georgia, 'Times New Roman', serif;
 	}
 	.body { font-size: 1.1em; }
@@ -229,12 +230,12 @@
 		height: 1.7em;
 		margin-right: 0.5em;
 		border-radius: 50%;
-		background: var(--l);
-		color: var(--accent);
+		background: #f0ebe0;
+		color: #7d6f5c;
 	}
 	/* .slide пред селекторите – за да не важат общите стилове на .prose table (15px) */
-	.slide table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.3em 0 0.8em; font-size: 1.25em; line-height: 1.4; background: var(--card); border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
-	.slide th { background: var(--c); color: var(--d); text-align: left; font-size: 0.75em; padding: 0.5em 0.9em; border: 0; }
+	.slide table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.3em 0 0.8em; font-size: 1.25em; line-height: 1.4; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+	.slide th { background: #f3efe6; color: var(--d); text-align: left; font-size: 0.75em; padding: 0.5em 0.9em; border: 0; }
 	.slide td { padding: 0.45em 0.9em; border: 0; border-top: 1px solid var(--line); }
 	.slide td :global(small) { color: var(--soft); font-size: 0.7em; margin-left: 0.2em; }
 	.slide :global(b) { color: var(--accent); }
@@ -262,15 +263,17 @@
 		align-items: center;
 		gap: 0.8em;
 		padding: 0.5em 1.2em;
-		border-top: 2px solid var(--line);
-		background: var(--card);
+		border-top: 1px solid var(--line);
+		background: transparent;
 		font-size: 0.8em;
 	}
-	.nav { border: 2px solid var(--d); background: var(--card); border-radius: 10px; padding: 0.25em 0.9em; font-weight: 700; min-height: 44px; }
-	.nav.main { background: var(--d); color: #fff; }
+	.nav { border: 1px solid var(--line); color: var(--d); background: var(--card); border-radius: 10px; padding: 0.25em 0.9em; font-weight: 700; min-height: 44px; }
+	.nav.main { background: var(--card); border: 1.5px solid var(--d); color: var(--d); } /* кух – не спори със зеленото на верния отговор */
+	.nav.main:hover:not(:disabled) { background: var(--d); color: #fff; }
+	.tab:hover, .nav:not(.main):hover:not(:disabled) { border-color: var(--d); }
 	.dots { display: flex; gap: 0.4em; align-items: center; margin: 0 auto; }
-	.dot { width: 0.9em; height: 0.9em; padding: 0; border-radius: 50%; border: 2px solid var(--d); background: var(--card); }
-	.dot[aria-current='true'] { background: var(--d); }
+	.dot { width: 0.9em; height: 0.9em; padding: 0; border-radius: 50%; border: 1px solid var(--line-dot, #c9c0ae); background: var(--card); }
+	.dot[aria-current='true'] { background: var(--d); border-color: var(--d); }
 	.cnt { margin-left: 0.4em; color: var(--soft); }
 
 	@media (max-width: 760px) {
