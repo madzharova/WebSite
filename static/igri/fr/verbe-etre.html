@@ -651,9 +651,16 @@ function gen(){
   let types=[null,['masc','fem','fem','agree','agree','star','star','dialog'],['conj','conj','conj','pron','dice','transl','transl'],
     ['vocab','vocab','def','def','vf','vf','phrase','phrase','comp'],['compar','compar','compar','sup','sup','irr','irr','expr','pareil'],['conj','conj','conj','pron','pron','neg','neg','transl','transl']][lesson];
   if($('sound').checked&&canSpeak&&(lesson<=2||lesson===5)) types=types.concat(['listen','listen']);
+  // Без повторения в една игра: нито същият въпрос, нито същото начало („Anna est…“),
+  // нито същият вид задача със същия верен отговор („Nous ___ …“ → sommes).
+  // Повторение се допуска едва когато различните въпроси от урока свършат.
+  const keys=q=>['Q:'+q.text+'|'+q.a,'T:'+q.text+'|'+(q.flag||'')+'|'+(q.speak||''),'A:'+q.type+'|'+q.a];
   let q, guard=0;
-  do{q=G[rnd(types)]();guard++}while((seen.has(q.text+'|'+q.a)||(cur&&q.text===cur.text))&&guard<60);
-  seen.add(q.text+'|'+q.a);
+  for(;;){q=G[rnd(types)]();guard++;const k=keys(q);
+    const repeat=guard<150?k.some(x=>seen.has(x)):guard<300?seen.has(k[0]):false;
+    const same=cur&&q.text===cur.text&&guard<300;
+    if(!repeat&&!same)break}
+  keys(q).forEach(x=>seen.add(x));
   return q;
 }
 function start(m){
