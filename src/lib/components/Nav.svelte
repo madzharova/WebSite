@@ -16,6 +16,8 @@
 
 	let scrolled = $state(false);
 	let hidden = $state(false);
+	// Докато се играе във вградена игра (iframe), менюто се скрива, за да не закрива горната ѝ лента
+	let inGame = $state(false);
 	let menuOpen = $state(false);
 
 	// Плъзгащ се индикатор под менюто
@@ -47,10 +49,17 @@
 			lastY = y;
 		};
 		onScroll();
+		// Клик в iframe отнема фокуса от страницата: тогава activeElement е самият iframe
+		const onBlur = () => setTimeout(() => (inGame = document.activeElement?.tagName === 'IFRAME'), 0);
+		const onFocus = () => (inGame = false);
+		window.addEventListener('blur', onBlur);
+		window.addEventListener('focus', onFocus);
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', resetIndicator);
 		return () => {
 			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('blur', onBlur);
+			window.removeEventListener('focus', onFocus);
 			window.removeEventListener('resize', resetIndicator);
 		};
 	});
@@ -74,7 +83,7 @@
 	}}
 />
 
-<header class="site-nav" class:scrolled class:hidden={hidden && !menuOpen}>
+<header class="site-nav" class:scrolled class:hidden={(hidden || inGame) && !menuOpen}>
 	<div class="bar">
 		<a href="{base}/" class="brand" aria-label="Маргарита Маджарова – начало">
 			<span class="mono" aria-hidden="true">ММ</span>
