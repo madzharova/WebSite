@@ -41,13 +41,25 @@
 	}
 
 	$effect(() => {
+		// Скриване при скрол надолу, показване при скрол нагоре – с „натрупан“ път в една посока,
+		// за да не трепти при малки стъпки на тъчпада (преди всяка стъпка под 4px го показваше пак).
 		let lastY = window.scrollY;
+		let run = 0; // изминат път в текущата посока: + надолу, − нагоре
 		const onScroll = () => {
 			const y = window.scrollY;
-			scrolled = y > 24;
-			if (!menuOpen) hidden = y > 320 && y > lastY + 4;
-			if (y < lastY - 4) hidden = false;
+			const d = y - lastY;
 			lastY = y;
+			scrolled = y > 24;
+			if (menuOpen) return;
+			if (y < 320) {
+				hidden = false;
+				run = 0;
+				return;
+			}
+			if (d === 0) return;
+			run = Math.sign(d) === Math.sign(run) ? run + d : d;
+			if (run > 60) hidden = true; // поне 60px надолу
+			else if (run < -40) hidden = false; // поне 40px нагоре
 		};
 		onScroll();
 		// Клик в iframe отнема фокуса от страницата: тогава activeElement е самият iframe
