@@ -119,15 +119,15 @@
 <style>
 	/* Цветовете и шрифтовете – като в GrammarQuiz (бледосиньо, синьото на сайта, корал); системни шрифтове. */
 	.lesson {
-		--bg: #faf8f5; /* кремавият фон на сайта */
+		--bg: #faf8f3; /* кремавият фон на сайта */
 		--card: #ffffff;
-		--ink: #1f2430;
-		--soft: #4a5060;
-		--line: #e3ddd0;
-		--c: #dcf1f2;
-		--l: #f7e9ea;
-		--d: #1f6e71;
-		--accent: #a95a61;
+		--ink: #2b2927;
+		--soft: #5f5a55;
+		--line: #e2ddcc;
+		--c: #eef0e6;
+		--l: #f6ebe5;
+		--d: #56613f;
+		--accent: #a85a40;
 		--fs: clamp(16px, 1.3vw, 23px);
 		display: grid;
 		grid-template-rows: auto 1fr auto;
@@ -183,14 +183,14 @@
 		border-radius: 50%;
 		display: grid;
 		place-items: center;
-		background: #f0ebe0;
+		background: #efebdf;
 		color: #7d6f5c;
 		font-weight: 800;
 	}
 	.st .lb { display: grid; line-height: 1.15; }
 	.st small { color: var(--soft); font-size: 0.85em; }
 	.st:hover { border-color: var(--line); }
-	.st.past .n { background: #e3ddd0; color: var(--ink); }
+	.st.past .n { background: #e2ddcc; color: var(--ink); }
 	.st.on { background: var(--card); border-color: var(--line); }
 	.st.on .n { background: var(--d); color: #fff; }
 	.tab {
@@ -230,12 +230,12 @@
 		height: 1.7em;
 		margin-right: 0.5em;
 		border-radius: 50%;
-		background: #f0ebe0;
+		background: #efebdf;
 		color: #7d6f5c;
 	}
 	/* .slide пред селекторите – за да не важат общите стилове на .prose table (15px) */
 	.slide table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.3em 0 0.8em; font-size: 1.25em; line-height: 1.4; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-	.slide th { background: #f3efe6; color: var(--d); text-align: left; font-size: 0.75em; padding: 0.5em 0.9em; border: 0; }
+	.slide th { background: #f3f0e6; color: var(--d); text-align: left; font-size: 0.75em; padding: 0.5em 0.9em; border: 0; }
 	.slide td { padding: 0.45em 0.9em; border: 0; border-top: 1px solid var(--line); }
 	.slide td :global(small) { color: var(--soft); font-size: 0.7em; margin-left: 0.2em; }
 	.slide :global(b) { color: var(--accent); }

@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap">
 <style>
 :root{
-  --navy:#14213D; --cream:#FAF8F5; --blue:#1F6E71; --red:#A95A61; --gold:#F2B134;
-  --green:#1F8A5B; --soft:#4A5568; --card:#FFFFFF; --line:#E3DDD0;
+  --navy:#14213D; --cream:#FAF8F3; --blue:#56613F; --red:#A85A40; --gold:#D9B25F;
+  --green:#1F8A5B; --soft:#4A5568; --card:#FFFFFF; --line:#E2DDCC;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--cream);color:var(--navy);font-family:'Nunito',Arial,sans-serif;min-height:100%}
@@ -30,16 +30,16 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .pill{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;text-align:center;font:inherit;color:var(--navy);cursor:pointer}
 .pill b{display:block;font-family:'Rubik',Arial,sans-serif;font-size:18px}
 .pill small{color:var(--soft);font-size:13px}
-.pill.sel{border-color:var(--blue);background:#F3EFE6;box-shadow:0 0 0 2px var(--blue) inset}
+.pill.sel{border-color:var(--blue);background:#F3F0E6;box-shadow:0 0 0 2px var(--blue) inset}
 .toggle{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .toggle input{width:22px;height:22px;accent-color:var(--blue)}
-.btn{font:inherit;font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:20px;border:0;border-radius:16px;padding:16px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #165053}
+.btn{font:inherit;font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:20px;border:0;border-radius:16px;padding:16px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 4px 0 #3F4830}
 /* „Suivant“ – кух бутон, за да не спори със зеленото на верния отговор; запълва се при посочване */
 #q-next{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
 #q-next:hover,#q-next:focus-visible{background:var(--blue);color:#fff}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #165053}
-.btn.red{background:var(--red);box-shadow:0 4px 0 #8F4A51}
-.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #B07D14}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3F4830}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #8A4733}
+.btn.gold{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #A8853A}
 .btn.ghost{background:transparent;color:var(--blue);box-shadow:none;border:2px solid var(--blue)}
 .btn[disabled]{opacity:.45}
 .modes{display:grid;gap:12px}
@@ -51,7 +51,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .badge{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px}
 .timer{font-family:'Rubik',Arial,sans-serif;font-size:22px}
 .timer.low{color:var(--red)}
-.progress{height:10px;background:#E3DDD0;border-radius:6px;overflow:hidden}
+.progress{height:10px;background:#E2DDCC;border-radius:6px;overflow:hidden}
 .progress div{height:100%;background:var(--gold);width:0;transition:width .3s}
 .qcard{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 2px 0 var(--line);border:2px solid var(--line);text-align:center}
 .qtype{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
@@ -65,7 +65,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 .ans.no{background:var(--red);border-color:var(--red);color:#fff}
 .ans[disabled]{cursor:default}
 .ans{position:relative}
-.ans .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#F0EBE0;color:#7D6F5C;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ans .key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#EFEBDF;color:#7D6F5C;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .ans.ok .key,.ans.no .key{background:rgba(255,255,255,.25);color:#fff}
 .keyhint{text-align:center;font-size:13px;color:var(--soft)}
 .feedback{border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.4;display:none}
@@ -615,7 +615,7 @@ $('qr-open').onclick=openQR;$('qr-close').onclick=closeQR;
 $('qr').onclick=e=>{if(e.target===$('qr'))closeQR()};
 
 /* ---------- режим „Отбори“ ---------- */
-const TEAM_PRESET=[{n:'Les Bleus',c:'#2A5FA8',t:'#fff'},{n:'Les Rouges',c:'#A95A61',t:'#fff'},{n:'Les Verts',c:'#1B7A50',t:'#fff'},{n:'Les Jaunes',c:'#F2B134',t:'#14213D'}];
+const TEAM_PRESET=[{n:'Les Bleus',c:'#2A5FA8',t:'#fff'},{n:'Les Rouges',c:'#A85A40',t:'#fff'},{n:'Les Verts',c:'#1B7A50',t:'#fff'},{n:'Les Jaunes',c:'#D9B25F',t:'#14213D'}];
 let teams=[], tN=2, tPer=10, tTurn=0;   // по 10 въпроса за всеки отбор
 function renderTeamSetup(){
   document.querySelectorAll('#t-count .pill').forEach(b=>b.classList.toggle('sel',+b.dataset.n===tN));

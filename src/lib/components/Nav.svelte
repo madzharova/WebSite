@@ -265,7 +265,7 @@
 		height: 40px;
 		margin-top: -20px;
 		border-radius: 999px;
-		background: #f3efe6; /* много мек кремав фон зад посочения раздел, вместо бледо тюркоаз */
+		background: #f3f0e6; /* много мек кремав фон зад посочения раздел, вместо бледо тюркоаз */
 		opacity: 0;
 		transition:
 			transform 0.45s var(--ease),

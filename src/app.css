@@ -1,20 +1,20 @@
 /* ───────────── Дизайн токени ───────────── */
 :root {
-	--bg: #faf8f5;
-	--paper: #f0ece1;
+	--bg: #faf8f3;
+	--paper: #efebdf;
 	--card: #ffffff;
 	--h1-page: clamp(48px, 7vw, 88px);
-	--ink: #2b2d42;
-	--ink-soft: #5c5f73;
-	/* Тюркоаз по Pantone 14-4812 Aqua Splash: --aqua за фонове и акценти,
-	   по-тъмните нюанси от същия тон – за текст и бутони (контраст 5,6:1 и 8,6:1) */
-	--aqua: #85ced1;
-	--sea: #1f6e71;
-	--sea-deep: #165053;
-	--sea-mist: #dcf1f2;
-	--coral: #a95a61;
-	--coral-deep: #8f4a51;
-	--line: #e3ddd0;
+	--ink: #2b2927; /* топло почти черно – различава се ясно от мастиленото синьо */
+	--ink-soft: #5f5a55;
+	/* Палитра „Маслина и теракота“: --sea – основният акцент (маслинено зелено),
+	   --coral – теракота за малки акценти, --aqua – шалвия само за украса */
+	--aqua: #b8c2a6;
+	--sea: #56613f;
+	--sea-deep: #3f4830;
+	--sea-mist: #eef0e6;
+	--coral: #a85a40;
+	--coral-deep: #8a4733;
+	--line: #e2ddcc;
 	--line-strong: #c9c0ae;
 
 	--serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -183,7 +183,7 @@ a:hover {
 	color: #fff;
 	background: var(--coral-deep);
 	transform: translateY(-2px);
-	box-shadow: 0 10px 24px -12px rgb(169 90 97 / 0.6);
+	box-shadow: 0 10px 24px -12px rgb(168 90 64 / 0.6);
 }
 .btn .arrow {
 	transition: transform 0.35s var(--ease);
@@ -199,7 +199,7 @@ a:hover {
 .btn--ghost:hover {
 	background: var(--sea);
 	color: #fff;
-	box-shadow: 0 10px 24px -12px rgb(31 110 113 / 0.55);
+	box-shadow: 0 10px 24px -12px rgb(86 97 63 / 0.55);
 }
 
 .chip {
