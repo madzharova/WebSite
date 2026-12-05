@@ -4,7 +4,8 @@
 	import { base } from '$app/paths';
 
 	let { src, title = 'Игра' } = $props();
-	let url = $derived(src.startsWith('/') ? base + src : src);
+	// src="/…" в .md вече получава базовия път от svelte.config (/WebSite/…) – не го добавяме втори път
+	let url = $derived(src.startsWith('/') && !(base && src.startsWith(base + '/')) ? base + src : src);
 	let box;
 	let full = $state(false);
 
