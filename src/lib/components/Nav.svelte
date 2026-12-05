@@ -221,6 +221,7 @@
 	}
 	.brand-text {
 		min-width: 0;
+		overflow: hidden;
 		display: flex;
 		flex-direction: column;
 		line-height: 1.15;
@@ -232,9 +233,12 @@
 		letter-spacing: 0.01em;
 		color: var(--sea);
 		white-space: nowrap;
+		/* ако шрифтът е по-широк (напр. още не е зареден), името се скъсява с „…“, вместо да застъпи менюто */
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
-
 	.desktop {
+		flex: none;
 		position: relative;
 		display: flex;
 		align-items: center;

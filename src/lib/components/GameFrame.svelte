@@ -3,9 +3,19 @@
 	// Употреба в .md:  <GameFrame src="/igri/fr/verbe-etre.html" title="Le verbe être" />
 	import { base } from '$app/paths';
 
+	import { SITE } from '$lib/data/site.js';
+
 	let { src, title = 'Игра' } = $props();
-	// src="/…" в .md вече получава базовия път от svelte.config (/WebSite/…) – не го добавяме втори път
-	let url = $derived(src.startsWith('/') && !(base && src.startsWith(base + '/')) ? base + src : src);
+
+	// src="/…" в .md получава от svelte.config абсолютния базов път (/WebSite/…). Махаме го и слагаме
+	// `base` от SvelteKit – той е относителен (../..) в заредената наготово страница и абсолютен след
+	// навигация с клик; така адресът е верен и в двата случая.
+	const ABS = new URL(SITE).pathname.replace(/\/$/, '');
+	let url = $derived.by(() => {
+		let p = src;
+		if (ABS && p.startsWith(ABS + '/')) p = p.slice(ABS.length);
+		return p.startsWith('/') ? base + p : p;
+	});
 	let box;
 	let full = $state(false);
 
