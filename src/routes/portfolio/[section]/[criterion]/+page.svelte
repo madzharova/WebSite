@@ -242,11 +242,11 @@
 	.hint {
 		margin-top: 20px;
 		padding: 14px 18px;
-		border: 1px dashed #d8b98f;
-		background: #fbf6ee;
+		border: 1px dashed var(--note-line);
+		background: var(--note-bg);
 		border-radius: var(--radius);
 		font-size: 14.5px;
-		color: #7a5428;
+		color: var(--note-ink);
 	}
 	.self {
 		display: flex;

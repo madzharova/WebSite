@@ -68,9 +68,9 @@
 		flex: 1;
 	}
 	.ex {
-		background: #fbf1e6;
-		color: #8a5a2b;
-		border-color: #ecd6bd;
+		background: var(--note-bg);
+		color: var(--note-ink);
+		border-color: var(--note-line);
 	}
 	@media (max-width: 640px) {
 		.pr {

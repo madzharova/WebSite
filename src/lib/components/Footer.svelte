@@ -83,8 +83,9 @@
 
 <style>
 	.footer {
-		background: var(--bg);
-		border-top: 1px solid var(--line);
+		background: var(--footer-bg);
+		color: var(--footer-ink);
+		border-top: 1px solid var(--footer-line);
 		padding: 56px 0 28px;
 		margin-top: auto;
 	}
@@ -120,25 +121,25 @@
 	.lii {
 		display: inline-flex;
 		flex-shrink: 0;
-		color: #0a66c2;
+		color: var(--footer-ink);
 	}
 	.lii.school {
-		color: var(--sea);
+		color: var(--footer-accent);
 	}
 	.lii :global(svg) {
 		width: 22px;
 		height: 22px;
 	}
 	.top a {
-		color: var(--ink);
+		color: var(--footer-ink);
 		text-decoration: none;
 		white-space: nowrap;
 		width: fit-content;
-		background: linear-gradient(var(--sea), var(--sea)) 0 100% / 0 1px no-repeat;
+		background: linear-gradient(var(--footer-accent), var(--footer-accent)) 0 100% / 0 1px no-repeat;
 		transition: background-size 0.4s var(--ease), color 0.2s;
 	}
 	.top a:hover {
-		color: var(--sea);
+		color: var(--footer-accent);
 		background-size: 100% 1px;
 	}
 	.mail {
@@ -151,34 +152,34 @@
 		background: none;
 		font: inherit;
 		font-size: 15px;
-		color: var(--ink);
+		color: var(--footer-ink);
 		cursor: pointer;
 		text-align: left;
 	}
 	.mv {
 		white-space: nowrap;
-		background: linear-gradient(var(--sea), var(--sea)) 0 100% / 0 1px no-repeat;
+		background: linear-gradient(var(--footer-accent), var(--footer-accent)) 0 100% / 0 1px no-repeat;
 		transition: background-size 0.4s var(--ease), color 0.2s;
 	}
 	.mail:hover .mv {
-		color: var(--sea);
+		color: var(--footer-accent);
 		background-size: 100% 1px;
 	}
 	.mail.done .mv {
-		color: var(--sea);
+		color: var(--footer-accent);
 		font-weight: 500;
 	}
 	.mi {
 		display: inline-flex;
 		flex-shrink: 0;
-		color: var(--ink-soft);
-		opacity: 0.6;
+		color: var(--footer-soft);
+		opacity: 0.8;
 		transition: opacity 0.2s, color 0.2s;
 	}
 	.mail:hover .mi,
 	.mail.done .mi {
 		opacity: 1;
-		color: var(--sea);
+		color: var(--footer-accent);
 	}
 	.mi :global(svg) {
 		width: 15px;
@@ -186,7 +187,7 @@
 		stroke-width: 1.8;
 	}
 	.mail:focus-visible {
-		outline: 2px solid var(--sea);
+		outline: 2px solid var(--footer-accent);
 		outline-offset: 3px;
 		border-radius: 4px;
 	}
@@ -202,7 +203,13 @@
 		font-size: 11px;
 		letter-spacing: 0.22em;
 		text-transform: uppercase;
-		color: var(--ink-soft);
+		color: var(--footer-soft);
+	}
+	.footer :global(.hairline) {
+		background: var(--footer-line);
+	}
+	.footer :global(:focus-visible) {
+		outline-color: var(--footer-accent);
 	}
 	.bottom {
 		display: flex;
@@ -211,7 +218,7 @@
 		gap: 12px;
 		padding-top: 20px;
 		font-size: 13px;
-		color: var(--ink-soft);
+		color: var(--footer-soft);
 	}
 	/* Контактите – на цял ред, отдолу трите колони с връзки */
 	@media (max-width: 1100px) {

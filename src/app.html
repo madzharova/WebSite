@@ -8,15 +8,27 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon-48.png" type="image/png" sizes="48x48" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<script>
-			/* Временен избор на палитра (за показване): ?palitra=maslina | tyurkoaz | mastilo – запомня се */
+			/* Тема: палитра (maslina | tyurkoaz | mastilo) и вид (auto | light | dark), пазят се в localStorage.
+			   Прилага се преди първото изрисуване; ?palitra=… в адреса също я сменя. */
 			(function () {
+				var P = { maslina: 1, tyurkoaz: 1, mastilo: 1 }, M = { auto: 1, light: 1, dark: 1 };
+				var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+				function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+				window.__applyTheme = function () {
+					var d = document.documentElement, p = get('palitra'), m = get('rejim');
+					if (!P[p] || p === 'maslina') delete d.dataset.palitra; else d.dataset.palitra = p;
+					if (!M[m]) m = 'auto';
+					var dark = m === 'dark' || (m === 'auto' && mq && mq.matches);
+					if (dark) d.dataset.tema = 'dark'; else delete d.dataset.tema;
+					var meta = document.querySelector('meta[name=theme-color]');
+					if (meta) meta.content = dark ? '#1d1c1a' : '#faf8f5';
+				};
 				try {
-					var ok = { maslina: 1, tyurkoaz: 1, mastilo: 1 };
 					var q = new URLSearchParams(location.search).get('palitra');
-					if (q && ok[q]) localStorage.setItem('palitra', q);
-					var p = localStorage.getItem('palitra');
-					if (p && ok[p] && p !== 'maslina') document.documentElement.dataset.palitra = p;
+					if (q && P[q]) localStorage.setItem('palitra', q);
 				} catch (e) {}
+				window.__applyTheme();
+				if (mq && mq.addEventListener) mq.addEventListener('change', window.__applyTheme);
 			})();
 		</script>
 		%sveltekit.head%

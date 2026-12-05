@@ -1,4 +1,5 @@
 <script>
+	import ThemePicker from './ThemePicker.svelte';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
@@ -112,6 +113,7 @@
 		</nav>
 
 		<div class="tools">
+			<ThemePicker />
 			<button class="icon-btn search" onclick={onsearch} aria-label="Търсене (Ctrl + K)">
 				<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
 					><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" /><path
@@ -184,10 +186,10 @@
 	}
 	.scrolled .bar {
 		max-width: 980px;
-		background: rgb(250 248 245 / 0.72);
+		background: color-mix(in srgb, var(--bg) 72%, transparent);
 		backdrop-filter: blur(18px) saturate(1.4);
 		-webkit-backdrop-filter: blur(18px) saturate(1.4);
-		border-color: rgb(227 221 208 / 0.9);
+		border-color: color-mix(in srgb, var(--line) 90%, transparent);
 		box-shadow: var(--shadow-float);
 	}
 
@@ -215,7 +217,7 @@
 	}
 	.brand:hover .mono {
 		background: var(--coral);
-		color: #fff;
+		color: var(--on-sea);
 	}
 	.brand-text {
 		min-width: 0;
@@ -255,9 +257,6 @@
 	.desktop a[aria-current='page'] {
 		color: var(--sea);
 	}
-	.desktop a.subj-fr[aria-current='page'] {
-		color: var(--coral);
-	}
 	.indicator {
 		position: absolute;
 		left: 0;
@@ -291,16 +290,34 @@
 		padding: 0 12px;
 		border-radius: 999px;
 		border: 1px solid var(--line);
-		background: rgb(255 255 255 / 0.6);
+		background: color-mix(in srgb, var(--card) 60%, transparent);
 		color: var(--ink);
 		cursor: pointer;
 		transition: border-color 0.25s, background 0.25s;
 	}
 	.icon-btn:hover {
 		border-color: var(--sea);
-		background: #fff;
+		background: var(--card);
+	}
+	/* в свитото меню (при скрол) и на по-тесни екрани – само лупа, за да има място за бутона за тема */
+	.scrolled kbd {
+		display: none;
+	}
+	.scrolled .search {
+		width: 44px;
+		padding: 0;
+	}
+	@media (max-width: 1100px) {
+		kbd {
+			display: none;
+		}
+		.search {
+			width: 44px;
+			padding: 0;
+		}
 	}
 	kbd {
+		white-space: nowrap;
 		font: 500 11px var(--sans);
 		color: var(--ink-soft);
 		border: 1px solid var(--line);
@@ -333,7 +350,7 @@
 		position: fixed;
 		inset: 0;
 		z-index: 40;
-		background: rgb(250 248 245 / 0.96);
+		background: color-mix(in srgb, var(--bg) 96%, transparent);
 		backdrop-filter: blur(16px);
 		-webkit-backdrop-filter: blur(16px);
 		padding: 120px var(--gutter) 40px;

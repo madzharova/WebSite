@@ -187,7 +187,7 @@
 		border-style: dashed;
 	}
 	.todo .st {
-		color: #8a5a2b;
+		color: var(--note-ink);
 	}
 	.progress .st {
 		color: var(--coral);

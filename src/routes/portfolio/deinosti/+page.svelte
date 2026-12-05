@@ -106,7 +106,7 @@
 		padding: 8px 16px;
 		border-radius: 999px;
 		border: 1px solid var(--line);
-		background: rgb(255 255 255 / 0.7);
+		background: color-mix(in srgb, var(--card) 70%, transparent);
 		font: 500 14.5px var(--sans);
 		color: var(--ink);
 		cursor: pointer;
@@ -122,7 +122,7 @@
 	.chips button.on {
 		background: var(--sea);
 		border-color: var(--sea);
-		color: #fff;
+		color: var(--on-sea);
 	}
 	.grid {
 		list-style: none;
@@ -178,7 +178,7 @@
 		bottom: 14px;
 		padding: 4px 12px;
 		border-radius: 999px;
-		background: rgb(250 248 245 / 0.85);
+		background: color-mix(in srgb, var(--bg) 85%, transparent);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
 		font-size: 12.5px;
@@ -193,7 +193,7 @@
 		display: grid;
 		place-items: center;
 		border-radius: 50%;
-		background: rgb(250 248 245 / 0.85);
+		background: color-mix(in srgb, var(--bg) 85%, transparent);
 		color: var(--sea);
 		font-size: 22px;
 		opacity: 0;
@@ -223,9 +223,6 @@
 	.subj {
 		color: var(--sea);
 		font-weight: 600;
-	}
-	.subj[data-subject='fr'] {
-		color: var(--coral);
 	}
 	h2 {
 		font-size: 26px;
@@ -264,9 +261,9 @@
 	.check {
 		margin: 6px 0 0;
 		font-size: 13px;
-		color: #7a5428;
-		background: #fbf6ee;
-		border: 1px dashed #d8b98f;
+		color: var(--note-ink);
+		background: var(--note-bg);
+		border: 1px dashed var(--note-line);
 		border-radius: 8px;
 		padding: 6px 10px;
 	}

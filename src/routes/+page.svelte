@@ -231,7 +231,7 @@
 		padding: 4px 12px;
 		border-radius: 999px;
 		border: 1px solid var(--line);
-		background: rgb(255 255 255 / 0.7);
+		background: color-mix(in srgb, var(--card) 70%, transparent);
 		font-size: 13px;
 		opacity: 0.65;
 		transform: translateY(6px);
@@ -266,7 +266,7 @@
 	}
 	.door.active .darr {
 		background: var(--accent);
-		color: #fff;
+		color: var(--on-sea);
 		transform: translateX(6px);
 	}
 	.bridge-pill {
@@ -280,7 +280,7 @@
 		gap: 10px;
 		padding: 10px 20px;
 		border-radius: 999px;
-		background: rgb(250 248 245 / 0.9);
+		background: color-mix(in srgb, var(--bg) 90%, transparent);
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
 		border: 1px solid var(--line);

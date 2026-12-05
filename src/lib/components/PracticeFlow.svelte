@@ -46,18 +46,18 @@
 	}
 	/* Тонът се засилва от проблема към резултата */
 	.s1 {
-		background: #f8efed;
-		border-color: #ead4d5;
+		background: var(--coral-mist);
+		border-color: color-mix(in srgb, var(--coral) 22%, var(--card));
 		--c: var(--coral);
 	}
 	.s2 {
-		background: #eef3f6;
-		border-color: #d6e3eb;
+		background: var(--sea-mist);
+		border-color: color-mix(in srgb, var(--sea) 16%, var(--card));
 		--c: var(--sea);
 	}
 	.s3 {
-		background: #e1ecf2;
-		border-color: #bfd5e2;
+		background: color-mix(in srgb, var(--sea) 12%, var(--sea-mist));
+		border-color: color-mix(in srgb, var(--sea) 28%, var(--card));
 		--c: var(--sea);
 	}
 	.head {
@@ -75,7 +75,7 @@
 		border-radius: 50%;
 		border: 1.5px solid var(--c);
 		color: var(--c);
-		background: #fff;
+		background: var(--card);
 		font-family: var(--sans);
 		font-size: 15px;
 		font-weight: 600;
@@ -83,7 +83,7 @@
 	}
 	.s3 .n {
 		background: var(--sea);
-		color: #fff;
+		color: var(--on-sea);
 	}
 	.k {
 		font-size: 12px;
@@ -124,10 +124,10 @@
 		width: 36px;
 		height: 36px;
 		border-radius: 50%;
-		background: #fff;
+		background: var(--card);
 		border: 1px solid var(--line-strong);
 		color: var(--sea);
-		box-shadow: 0 2px 8px rgb(43 45 66 / 0.08);
+		box-shadow: 0 2px 8px rgb(20 19 18 / 0.08);
 	}
 	.arr :global(svg) {
 		width: 18px;

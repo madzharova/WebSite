@@ -76,7 +76,7 @@
 		border: 0;
 		border-radius: 999px;
 		background: var(--accent, var(--sea));
-		color: #fff;
+		color: var(--on-sea);
 		font: inherit;
 		font-size: 14px;
 		font-weight: 500;

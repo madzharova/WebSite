@@ -100,7 +100,7 @@
 		display: grid;
 		place-items: center;
 		padding: 40px;
-		background: rgb(43 45 66 / 0.5);
+		background: rgb(20 19 18 / 0.5);
 		backdrop-filter: blur(8px);
 	}
 	.lightbox img {

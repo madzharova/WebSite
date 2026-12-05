@@ -51,7 +51,7 @@ export const subjectPages = {
 		full: 'Френски език',
 		tagline: 'Grammaire, vocabulaire et civilisation – уроци, упражнения и игри.',
 		lang: 'fr',
-		accent: 'var(--coral)',
+		accent: 'var(--sea)', /* като българския – един акцент за целия сайт */
 		mark: 'Fr',
 		topics: [
 			{ id: 'grammaire', label: 'Grammaire' },

@@ -114,7 +114,7 @@
 		position: fixed;
 		inset: 0;
 		z-index: 90;
-		background: rgb(43 45 66 / 0.18);
+		background: rgb(20 19 18 / 0.18);
 		backdrop-filter: blur(6px);
 		-webkit-backdrop-filter: blur(6px);
 		animation: fade 0.25s var(--ease);
@@ -126,7 +126,7 @@
 		left: 50%;
 		width: min(640px, calc(100vw - 32px));
 		transform: translateX(-50%);
-		background: rgb(250 248 245 / 0.96);
+		background: color-mix(in srgb, var(--bg) 96%, transparent);
 		border: 1px solid var(--line);
 		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-float);

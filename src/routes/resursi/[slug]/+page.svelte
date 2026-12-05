@@ -8,7 +8,23 @@
 	import { reveal } from '$lib/actions/reveal.js';
 	import ResourceCard from '$lib/components/ResourceCard.svelte';
 
+	import { afterNavigate } from '$app/navigation';
+
 	let { data } = $props();
+
+	// Интерактивен ресурс (упражнение, урок, игра): след отваряне страницата плавно слиза до него,
+	// за да не остава „долу“; заглавието и „Как да го използвам“ са точно над него.
+	let bodyEl = $state();
+	afterNavigate(({ to }) => {
+		if (!r?.interactive || to?.url.hash || !bodyEl) return;
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		requestAnimationFrame(() => {
+			const y = bodyEl.getBoundingClientRect().top + scrollY;
+			// менюто се скрива при скрол надолу след 320px – тогава оставяме само малък отстъп
+			const top = y - (y - 112 > 320 ? 20 : 112);
+			if (top > 40) scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+		});
+	});
 
 	// „Копирай връзката“ – за изпращане на учениците
 	let copied = $state(false);
@@ -169,7 +185,7 @@
 
 	<!-- Урок в Padlet няма съдържание на страницата – учителят го отваря в Padlet -->
 	{#if dev || !r.padlet}
-	<div class="wrap body" class:wide={r.wide} class:solo={!dev}>
+	<div class="wrap body" class:wide={r.wide} class:solo={!dev} bind:this={bodyEl}>
 		<div class="prose">
 			<r.component />
 		</div>
@@ -251,11 +267,11 @@
 	}
 	/* Само локално – оранжево, като останалите неща, които вижда само авторът */
 	.side.local .box {
-		border: 1px dashed #d8b98f;
-		background: #fbf6ee;
+		border: 1px dashed var(--note-line);
+		background: var(--note-bg);
 	}
 	.side.local .h {
-		color: #7a5428;
+		color: var(--note-ink);
 	}
 	.rh {
 		padding: clamp(120px, 12vw, 140px) 0 36px;
@@ -315,14 +331,10 @@
 		border-color: var(--sea);
 		color: var(--sea);
 	}
-	.subj[data-subject='fr'] {
-		border-color: var(--coral);
-		color: var(--coral);
-	}
 	.ex {
-		background: #fbf1e6;
-		color: #8a5a2b;
-		border-color: #ecd6bd;
+		background: var(--note-bg);
+		color: var(--note-ink);
+		border-color: var(--note-line);
 	}
 	h1 {
 		font-size: clamp(30px, 3.4vw, 44px);
@@ -382,7 +394,7 @@
 	}
 	.copy:hover {
 		background: var(--sea);
-		color: #fff;
+		color: var(--on-sea);
 	}
 	.use.three {
 		grid-template-columns: repeat(3, minmax(0, 1fr));

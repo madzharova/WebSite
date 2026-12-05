@@ -63,7 +63,7 @@
 		position: absolute;
 		inset: 0;
 		border: 0;
-		background: rgb(43 45 66 / 0.88);
+		background: rgb(20 19 18 / 0.88);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
 		cursor: zoom-out;

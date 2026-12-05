@@ -115,7 +115,7 @@
 		top: 0;
 		z-index: 20;
 		padding: 14px 0;
-		background: rgb(250 248 245 / 0.82);
+		background: color-mix(in srgb, var(--bg) 82%, transparent);
 		backdrop-filter: blur(14px);
 		-webkit-backdrop-filter: blur(14px);
 		border-bottom: 1px solid var(--line);
@@ -151,7 +151,7 @@
 	.group button.on {
 		background: var(--sea);
 		border-color: var(--sea);
-		color: #fff;
+		color: var(--on-sea);
 	}
 	select {
 		appearance: none;

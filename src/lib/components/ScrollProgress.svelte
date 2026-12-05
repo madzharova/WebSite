@@ -45,7 +45,7 @@
 		padding: 0;
 		border: 0;
 		border-radius: 50%;
-		background: rgb(250 248 245 / 0.85);
+		background: color-mix(in srgb, var(--bg) 85%, transparent);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
 		box-shadow: var(--shadow-soft);

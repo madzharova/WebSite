@@ -54,7 +54,7 @@
 	.bar button:hover,
 	.bar a:hover {
 		background: var(--sea);
-		color: #fff;
+		color: var(--on-sea);
 	}
 	/* Висока колкото екрана (без горното меню) – играта вътре сама се приспособява */
 	iframe {
@@ -66,7 +66,7 @@
 		max-height: 900px;
 		border: 1px solid var(--line);
 		border-radius: var(--radius-lg);
-		background: #fbf7ef;
+		background: var(--paper-soft);
 	}
 	/* Цял екран: лентата горе, играта – в цялото останало място */
 	.game.full {
@@ -74,7 +74,7 @@
 		flex-direction: column;
 		height: 100vh;
 		padding: 10px 14px 0;
-		background: #fbf7ef;
+		background: var(--paper-soft);
 	}
 	.game.full iframe {
 		flex: 1;

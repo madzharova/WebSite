@@ -18,7 +18,6 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import Search from '$lib/components/Search.svelte';
 	import ScrollProgress from '$lib/components/ScrollProgress.svelte';
-	import PaletteSwitch from '$lib/components/PaletteSwitch.svelte';
 
 	let { children } = $props();
 
@@ -59,7 +58,6 @@
 <ScrollProgress />
 <Nav onsearch={() => (searchOpen = true)} />
 <Search bind:open={searchOpen} />
-<PaletteSwitch />
 
 <!-- show-fill: незавършените полета (.fill) се виждат само при npm run dev -->
 <div class="shell" class:show-fill={dev}>
@@ -85,7 +83,7 @@
 		z-index: 100;
 		padding: 10px 16px;
 		background: var(--sea);
-		color: #fff;
+		color: var(--on-sea);
 		border-radius: 8px;
 	}
 	.skip:focus {

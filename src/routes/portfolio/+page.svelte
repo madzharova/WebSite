@@ -139,9 +139,9 @@
 	.local {
 		margin-top: 6px;
 		font-size: 12px;
-		color: #7a5428;
-		border: 1px dashed #d8b98f;
-		background: #fbf6ee;
+		color: var(--note-ink);
+		border: 1px dashed var(--note-line);
+		background: var(--note-bg);
 		border-radius: 999px;
 		padding: 1px 9px;
 		width: fit-content;

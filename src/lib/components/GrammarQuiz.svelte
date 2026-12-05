@@ -169,13 +169,9 @@
 	/* Разположението следва образеца „Граматична-норма-упражнения.html“; системни шрифтове – работи офлайн.
 	   Цветовете – от сайта: бледосиньо и корал (28.11.2026), без бежово и кафяво. */
 	.quiz {
-		--card: #ffffff;
-		--ink: #2b2927;
-		--soft: #5f5a55;
-		--ok: #2e7d4f;
-		--okbg: #d8efdd;
-		--no: #a8323f;
-		--nobg: #f7d9dc;
+		--soft: var(--ink-soft);
+		--okbg: var(--ok-bg);
+		--nobg: var(--no-bg);
 		--c: var(--sea-mist); /* заглавна лента, преминати въпроси */
 		--l: var(--coral-mist);
 		--d: var(--sea); /* бутони, рамки, текущ въпрос – акцентът на сайта */
@@ -194,9 +190,6 @@
 		overflow: hidden;
 		font: var(--fs) / 1.45 'Segoe UI', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
 	}
-	.quiz.lilac { --c: #dcd6f0; --l: #eeebf8; --d: #4e4380; }
-	.quiz.green { --c: #cfe3d4; --l: #e7f1ea; --d: #34604a; }
-	.quiz.blue { --c: #cde0ee; --l: #e6f0f7; --d: #2a5878; }
 	.quiz.active { box-shadow: none; }
 	.quiz.bare { --fs: inherit; height: 100%; min-height: 0; margin: 0; border: 0; border-radius: 0; }
 	.quiz.bare.active { box-shadow: none; }
@@ -269,7 +262,7 @@
 		display: grid;
 		place-items: center;
 		background: var(--paper); /* бежово кръгче в тона на сайта */
-		color: #7d6f5c; /* топло сиво-бежова буква на бежово кръгче */
+		color: var(--letter); /* топло сиво-бежова буква на бежово кръгче */
 		font-weight: 800;
 	}
 	.opt .tx { padding-top: 0.12em; }
@@ -281,12 +274,12 @@
 		padding: 0.2em 0.6em;
 		border-radius: 999px;
 		align-self: center;
-		color: #fff;
+		color: var(--on-sea);
 	}
 	.opt.no { background: var(--l); border-color: var(--no); } /* фонът – като полето „Правило“ */
-	.opt.no .st, .opt.no .k { background: var(--no); color: #fff; }
+	.opt.no .st, .opt.no .k { background: var(--no); color: var(--on-sea); }
 	.opt.yes { background: var(--okbg); border-color: var(--ok); }
-	.opt.yes .st, .opt.yes .k { background: var(--ok); color: #fff; }
+	.opt.yes .st, .opt.yes .k { background: var(--ok); color: var(--on-sea); }
 	.panel {
 		background: var(--card);
 		border: 1px solid var(--line);
@@ -320,7 +313,7 @@
 	.chip { display: inline-block; font-size: 0.72em; font-weight: 800; padding: 0.05em 0.5em; border-radius: 999px; margin-right: 0.4em; vertical-align: 0.1em; }
 	.chip.e { background: var(--nobg); color: var(--no); }
 	.chip.o { background: var(--okbg); color: var(--ok); }
-	.why li.ans .chip.o { background: #fff; }
+	.why li.ans .chip.o { background: var(--card); }
 	.tried { margin: 0 0 0.6em; padding: 0.5em 0.7em; border-radius: 8px; background: var(--nobg); }
 	footer {
 		display: flex;
@@ -334,12 +327,12 @@
 	}
 	.nav { border: 1px solid var(--line); color: var(--d); background: var(--card); border-radius: 10px; padding: 0.25em 0.8em; font-weight: 700; min-height: 44px; }
 	.nav.main { background: var(--card); border: 1.5px solid var(--d); color: var(--d); } /* кух – не спори със зеленото на верния отговор */
-	.nav.main:hover:not(:disabled) { background: var(--d); color: #fff; }
+	.nav.main:hover:not(:disabled) { background: var(--d); color: var(--on-sea); }
 	.tab:hover:not(:disabled), .nav:not(.main):hover:not(:disabled) { border-color: var(--d); }
 	.dots { display: flex; gap: 0.3em; flex-wrap: wrap; margin: 0 auto; }
 	.dot { width: 1.9em; height: 1.9em; border-radius: 50%; border: 1px solid var(--line); color: var(--d); background: var(--card); font-size: 0.75em; font-weight: 700; padding: 0; }
 	.dot.done { background: var(--c); }
-	.dot[aria-current='true'] { background: var(--d); border-color: var(--d); color: #fff; }
+	.dot[aria-current='true'] { background: var(--d); border-color: var(--d); color: var(--on-sea); }
 	.help { position: absolute; inset: 0; background: rgb(20 24 32 / 0.55); display: grid; place-items: center; z-index: 5; }
 	.help .box { background: var(--card); border-radius: 16px; padding: 1.2em 1.6em; max-width: min(900px, 92%); font-size: 0.9em; }
 	.help h2 { margin: 0 0 0.5em; font-family: Georgia, serif; font-size: 1.3em; }
@@ -347,7 +340,7 @@
 	.help td { padding: 0.3em 0.6em; border: 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 	.help td:first-child { white-space: nowrap; font-weight: 700; }
 	.small { font-size: 0.8em; color: var(--soft); }
-	kbd { display: inline-block; border: 2px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 0 0.35em; font: inherit; font-size: 0.85em; background: #fff; }
+	kbd { display: inline-block; border: 2px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 0 0.35em; font: inherit; font-size: 0.85em; background: var(--card); }
 	@media (max-width: 900px) {
 		.quiz { height: auto; min-height: 0; }
 		main { grid-template-columns: 1fr; overflow: visible; }

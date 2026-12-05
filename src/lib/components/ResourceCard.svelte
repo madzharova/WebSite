@@ -58,9 +58,6 @@
 		transform-origin: left;
 		transition: transform 0.6s var(--ease);
 	}
-	.card[data-subject='fr']::after {
-		background: var(--coral);
-	}
 	.card:hover {
 		transform: translateY(-4px);
 		box-shadow: var(--shadow-soft);
@@ -84,9 +81,6 @@
 		color: var(--sea);
 		font-weight: 600;
 	}
-	[data-subject='fr'] .subj {
-		color: var(--coral);
-	}
 	.topic {
 		margin: -4px 0 0;
 		font-size: 15px;
@@ -95,9 +89,6 @@
 		color: var(--ink-soft);
 		-webkit-line-clamp: 1;
 		line-clamp: 1;
-	}
-	.card[data-subject='bel-fr']::after {
-		background: linear-gradient(90deg, var(--sea), var(--coral));
 	}
 	.grade {
 		margin-left: auto;

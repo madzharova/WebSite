@@ -291,7 +291,7 @@
 	.chips button.on {
 		background: var(--accent);
 		border-color: var(--accent);
-		color: #fff;
+		color: var(--on-sea);
 	}
 	/* Подтемите – по-дребни, под „Български език“, с линия вляво */
 	.frow.sub {

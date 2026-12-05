@@ -18,6 +18,16 @@
 	--paper-soft: #f3f0e6; /* съвсем лек фон – меню при посочване, заглавия на таблици */
 	--coral-mist: #f6ebe5;
 	--line-strong: #c9c0ae;
+	--on-sea: #fff; /* текст върху плътен акцент */
+	--on-coral: #fff;
+	/* верен / грешен отговор – нюансирани според палитрата, за да не се бъркат с акцента (контраст ≥ 4,5:1) */
+	--ok: #2b705b; --ok-bg: #dceee6;
+	--no: #a63a4b; --no-bg: #f6dde1;
+	/* футър – тъмна лента в основния цвят, за да се отличава от страницата */
+	--footer-bg: var(--sea-deep); --footer-ink: #efe9dd; --footer-soft: rgb(239 233 221 / 0.66);
+	--footer-line: rgb(239 233 221 / 0.16); --footer-accent: #ccd7ab;
+	--letter: #7d6f5c; /* буквите А–Г в бежовите кръгчета */
+	--note-bg: #fbf6ee; --note-line: #d8b98f; --note-ink: #7a5428; /* бележки „в процес“ */
 
 	--serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 	--sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
@@ -172,7 +182,7 @@ a:hover {
 	border-radius: 999px;
 	border: 1px solid var(--b);
 	background: var(--b);
-	color: #fff;
+	color: var(--on-coral);
 	font: 500 16px/1 var(--sans);
 	text-decoration: none;
 	cursor: pointer;
@@ -182,7 +192,7 @@ a:hover {
 		box-shadow 0.35s var(--ease);
 }
 .btn:hover {
-	color: #fff;
+	color: var(--on-coral);
 	background: var(--coral-deep);
 	transform: translateY(-2px);
 	box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--coral) 60%, transparent);
@@ -200,7 +210,7 @@ a:hover {
 }
 .btn--ghost:hover {
 	background: var(--sea);
-	color: #fff;
+	color: var(--on-sea);
 	box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--sea) 55%, transparent);
 }
 
@@ -218,7 +228,7 @@ a:hover {
 }
 
 .placeholder {
-	background: repeating-linear-gradient(135deg, transparent 0 8px, rgb(201 192 174 / 0.18) 8px 9px);
+	background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--line-strong) 18%, transparent) 8px 9px);
 	border: 1px dashed var(--line-strong);
 	color: var(--ink-soft);
 	border-radius: var(--radius);
@@ -231,10 +241,10 @@ a:hover {
 }
 .fill {
 	/* видимо маркиране на [ПОЛЕ ЗА ПОПЪЛВАНЕ] */
-	background: #fbf1e6;
+	background: var(--note-bg);
 	padding: 0 4px;
 	border-radius: 3px;
-	color: #8a5a2b;
+	color: var(--note-ink);
 }
 
 .visually-hidden {
@@ -385,7 +395,7 @@ details.spoiler > :not(summary) {
 	border: 1px solid var(--line);
 	border-radius: 12px;
 	overflow: hidden;
-	background: #fff;
+	background: var(--card);
 	transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 .gallery a:hover {
@@ -407,15 +417,45 @@ details.spoiler > :not(summary) {
 	line-height: 1.35;
 }
 
-/* ─── Временен избор на палитра за показване (?palitra=tyurkoaz | mastilo | maslina) ───
-   По подразбиране е „Маслина и теракота“. Махни този блок и PaletteSwitch, когато се избере една. */
+/* ───────────── Теми: 3 палитри × светъл/тъмен вариант ─────────────
+   <html data-palitra="tyurkoaz|mastilo"> (без атрибут = маслина) и data-tema="dark".
+   Атрибутите се слагат в app.html преди първото изрисуване; избират се от ThemePicker. */
 :root[data-palitra='tyurkoaz'] {
 	--bg: #faf8f5; --paper: #f0ebe0; --paper-soft: #f3efe6; --line: #e3ddd0;
 	--aqua: #9ec5c3; --sea: #356669; --sea-deep: #264b4d; --sea-mist: #e6f0ef;
 	--coral: #a9706f; --coral-deep: #8e5a59; --coral-mist: #f6ecec;
+	--ok: #46743a; --ok-bg: #e2eed9; --no: #a8443a; --no-bg: #f6ded9; --footer-accent: #acd3cf;
 }
 :root[data-palitra='mastilo'] {
 	--bg: #faf8f6; --paper: #f1ece6; --paper-soft: #f3efea; --line: #e4ded6;
 	--aqua: #c3ccd6; --sea: #3d4a63; --sea-deep: #2c3649; --sea-mist: #e9edf2;
 	--coral: #a8696e; --coral-deep: #8c5459; --coral-mist: #f6ecec;
+	--ok: #2a7349; --ok-bg: #daeedf; --no: #a83a45; --no-bg: #f6dcdf; --footer-accent: #c6d0e6;
+}
+/* Тъмен вариант: топли тъмни неутрални; акцентите са изсветлени, за да се четат (контраст ≥ 7:1) */
+:root[data-tema='dark'] {
+	color-scheme: dark;
+	--bg: #1d1c1a; --paper: #262420; --paper-soft: #2b2925; --card: #24221f;
+	--line: #3b3832; --line-strong: #57524a;
+	--ink: #ebe6dc; --ink-soft: #b3aa9d;
+	--on-sea: #1d1c1a; --on-coral: #1d1c1a;
+	--ok: #86cdb3; --ok-bg: #1f3530; --no: #f0a0ac; --no-bg: #3e2429;
+	--footer-bg: #141311; --footer-ink: var(--ink); --footer-soft: var(--ink-soft); --footer-line: var(--line); --footer-accent: var(--sea);
+	--letter: #cbbfae;
+	--note-bg: #2e281f; --note-line: #6b5a3f; --note-ink: #e0c49a;
+	--shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px -12px rgb(0 0 0 / 0.6);
+	--shadow-float: 0 2px 6px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.7);
+	/* маслина */
+	--aqua: #4f5a40; --sea: #b3c08f; --sea-deep: #ccd7ab; --sea-mist: #2d3124;
+	--coral: #dc9274; --coral-deep: #e8ab92; --coral-mist: #3a2a23;
+}
+:root[data-tema='dark'][data-palitra='tyurkoaz'] {
+	--aqua: #3f6463; --sea: #8cc0bc; --sea-deep: #acd3cf; --sea-mist: #22302f;
+	--ok: #a9d08f; --ok-bg: #26331e; --no: #f0a49a; --no-bg: #3e2622;
+	--coral: #d89e9b; --coral-deep: #e5b7b4; --coral-mist: #3a2828;
+}
+:root[data-tema='dark'][data-palitra='mastilo'] {
+	--aqua: #4a5468; --sea: #aab9d7; --sea-deep: #c6d0e6; --sea-mist: #262b36;
+	--ok: #8fcfa5; --ok-bg: #20352a; --no: #ef9ea6; --no-bg: #3d2427;
+	--coral: #d99ea3; --coral-deep: #e6b7bb; --coral-mist: #3a282a;
 }
