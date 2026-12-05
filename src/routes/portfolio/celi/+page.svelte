@@ -75,7 +75,7 @@
 	.timeline li.active::after {
 		background: var(--coral);
 		border-color: var(--coral);
-		box-shadow: 0 0 0 6px rgb(168 90 64 / 0.12);
+		box-shadow: 0 0 0 6px color-mix(in srgb, var(--coral) 12%, transparent);
 	}
 	.timeline li.done::after {
 		background: var(--sea);

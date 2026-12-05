@@ -15,6 +15,8 @@
 	--coral: #a85a40;
 	--coral-deep: #8a4733;
 	--line: #e2ddcc;
+	--paper-soft: #f3f0e6; /* съвсем лек фон – меню при посочване, заглавия на таблици */
+	--coral-mist: #f6ebe5;
 	--line-strong: #c9c0ae;
 
 	--serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -183,7 +185,7 @@ a:hover {
 	color: #fff;
 	background: var(--coral-deep);
 	transform: translateY(-2px);
-	box-shadow: 0 10px 24px -12px rgb(168 90 64 / 0.6);
+	box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--coral) 60%, transparent);
 }
 .btn .arrow {
 	transition: transform 0.35s var(--ease);
@@ -199,7 +201,7 @@ a:hover {
 .btn--ghost:hover {
 	background: var(--sea);
 	color: #fff;
-	box-shadow: 0 10px 24px -12px rgb(86 97 63 / 0.55);
+	box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--sea) 55%, transparent);
 }
 
 .chip {
@@ -403,4 +405,17 @@ details.spoiler > :not(summary) {
 	font-size: 13px;
 	color: var(--ink-soft);
 	line-height: 1.35;
+}
+
+/* ─── Временен избор на палитра за показване (?palitra=tyurkoaz | mastilo | maslina) ───
+   По подразбиране е „Маслина и теракота“. Махни този блок и PaletteSwitch, когато се избере една. */
+:root[data-palitra='tyurkoaz'] {
+	--bg: #faf8f5; --paper: #f0ebe0; --paper-soft: #f3efe6; --line: #e3ddd0;
+	--aqua: #9ec5c3; --sea: #356669; --sea-deep: #264b4d; --sea-mist: #e6f0ef;
+	--coral: #a9706f; --coral-deep: #8e5a59; --coral-mist: #f6ecec;
+}
+:root[data-palitra='mastilo'] {
+	--bg: #faf8f6; --paper: #f1ece6; --paper-soft: #f3efea; --line: #e4ded6;
+	--aqua: #c3ccd6; --sea: #3d4a63; --sea-deep: #2c3649; --sea-mist: #e9edf2;
+	--coral: #a8696e; --coral-deep: #8c5459; --coral-mist: #f6ecec;
 }

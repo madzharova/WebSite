@@ -46,7 +46,7 @@
 		padding: clamp(130px, 14vw, 170px) 0 clamp(36px, 4vw, 52px);
 		border-bottom: 1px solid var(--line);
 		background:
-			radial-gradient(60% 80% at 90% 0%, rgb(184 194 166 / 0.3), transparent 70%),
+			radial-gradient(60% 80% at 90% 0%, color-mix(in srgb, var(--aqua) 30%, transparent), transparent 70%),
 			var(--bg);
 	}
 	h1 {

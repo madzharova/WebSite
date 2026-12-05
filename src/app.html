@@ -7,6 +7,18 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="%sveltekit.assets%/favicon-48.png" type="image/png" sizes="48x48" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<script>
+			/* Временен избор на палитра (за показване): ?palitra=maslina | tyurkoaz | mastilo – запомня се */
+			(function () {
+				try {
+					var ok = { maslina: 1, tyurkoaz: 1, mastilo: 1 };
+					var q = new URLSearchParams(location.search).get('palitra');
+					if (q && ok[q]) localStorage.setItem('palitra', q);
+					var p = localStorage.getItem('palitra');
+					if (p && ok[p] && p !== 'maslina') document.documentElement.dataset.palitra = p;
+				} catch (e) {}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

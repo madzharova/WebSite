@@ -98,8 +98,8 @@
 		padding: 140px 0 40px;
 		overflow: hidden;
 		background:
-			radial-gradient(50% 60% at 85% 20%, rgb(184 194 166 / 0.4), transparent 70%),
-			radial-gradient(40% 50% at 5% 90%, rgb(239 235 223 / 0.9), transparent 70%),
+			radial-gradient(50% 60% at 85% 20%, color-mix(in srgb, var(--aqua) 40%, transparent), transparent 70%),
+			radial-gradient(40% 50% at 5% 90%, color-mix(in srgb, var(--paper) 90%, transparent), transparent 70%),
 			var(--bg);
 	}
 	.hero-grid {
