@@ -5,8 +5,8 @@
 	import { onMount } from 'svelte';
 
 	const PAL = [
-		{ id: 'maslina', name: 'Маслина', a: '#56613f', b: '#a85a40' },
 		{ id: 'tyurkoaz', name: 'Тюркоаз', a: '#356669', b: '#a9706f' },
+		{ id: 'maslina', name: 'Маслина', a: '#56613f', b: '#a85a40' },
 		{ id: 'mastilo', name: 'Мастило', a: '#3d4a63', b: '#a8696e' }
 	];
 	const MODES = [
@@ -16,13 +16,13 @@
 	];
 
 	let open = $state(false);
-	let pal = $state('maslina');
+	let pal = $state('tyurkoaz');
 	let mode = $state('auto');
 	let root;
 
 	onMount(() => {
 		try {
-			pal = localStorage.getItem('palitra') || 'maslina';
+			pal = localStorage.getItem('palitra') || 'tyurkoaz';
 			mode = localStorage.getItem('rejim') || 'auto';
 		} catch (e) {}
 		const close = (e) => {

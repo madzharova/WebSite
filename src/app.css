@@ -419,6 +419,7 @@ details.spoiler > :not(summary) {
 
 /* ───────────── Теми: 3 палитри × светъл/тъмен вариант ─────────────
    <html data-palitra="tyurkoaz|mastilo"> (без атрибут = маслина) и data-tema="dark".
+   По подразбиране скриптът в app.html слага tyurkoaz (първата тема).
    Атрибутите се слагат в app.html преди първото изрисуване; избират се от ThemePicker. */
 :root[data-palitra='tyurkoaz'] {
 	--bg: #faf8f5; --paper: #f0ebe0; --paper-soft: #f3efe6; --line: #e3ddd0;

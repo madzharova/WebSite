@@ -16,7 +16,8 @@
 				function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 				window.__applyTheme = function () {
 					var d = document.documentElement, p = get('palitra'), m = get('rejim');
-					if (!P[p] || p === 'maslina') delete d.dataset.palitra; else d.dataset.palitra = p;
+					if (!P[p]) p = 'tyurkoaz'; /* тема по подразбиране – приглушен тюркоаз */
+					if (p === 'maslina') delete d.dataset.palitra; else d.dataset.palitra = p;
 					if (!M[m]) m = 'auto';
 					var dark = m === 'dark' || (m === 'auto' && mq && mq.matches);
 					if (dark) d.dataset.tema = 'dark'; else delete d.dataset.tema;

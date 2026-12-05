@@ -208,7 +208,7 @@ input[type=text]:focus{outline:none;border-color:var(--blue)}
 :root[data-tema=dark] .ans.no,:root[data-tema=dark] .ans.no .key,:root[data-tema=dark] .ans.ok,:root[data-tema=dark] .ans.ok .key{color:var(--on-btn)}
 :root[data-tema=dark] .qrbox{--navy:#14213D;--soft:#4A5568;--card:#FFFFFF;--line:#E2DDCC;color:#14213D}
 </style>
-<script>/* тема от сайта */(function(){try{var d=document.documentElement,p=localStorage.getItem('palitra'),m=localStorage.getItem('rejim')||'auto';if(p==='tyurkoaz'||p==='mastilo')d.dataset.palitra=p;var mq=matchMedia('(prefers-color-scheme: dark)');if(m==='dark'||(m==='auto'&&mq.matches))d.dataset.tema='dark'}catch(e){}})()</script>
+<script>/* тема от сайта */(function(){try{var d=document.documentElement,p=localStorage.getItem('palitra')||'tyurkoaz',m=localStorage.getItem('rejim')||'auto';if(p==='tyurkoaz'||p==='mastilo')d.dataset.palitra=p;var mq=matchMedia('(prefers-color-scheme: dark)');if(m==='dark'||(m==='auto'&&mq.matches))d.dataset.tema='dark'}catch(e){}})()</script>
 </head>
 <body>
 <div class="app">
